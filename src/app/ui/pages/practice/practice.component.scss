@@ -136,7 +136,7 @@
 
 .practice-guide {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem 1.25rem;
   align-items: center;
   padding: 1.1rem 1.25rem;
@@ -174,13 +174,6 @@
   grid-column: 1;
   min-width: 0;
 }
-.practice-guide .divider {
-  display: none;
-}
-.practice-guide app-hands-overlay {
-  grid-column: 2;
-  min-width: 0;
-}
 
 .results-header {
   margin-bottom: 1rem;
@@ -207,15 +200,8 @@
 }
 
 @media (max-width: 1020px) {
-  .practice-guide {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .practice-guide app-keyboard-diagram,
-  .practice-guide app-hands-overlay {
+  .practice-guide app-keyboard-diagram {
     grid-column: 1;
-  }
-  .practice-guide .divider {
-    display: block;
   }
 }
 

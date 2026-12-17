@@ -39,7 +39,7 @@
 - [x] **F1B-02** **Spike-01** en Windows real (Chrome/Edge/Firefox) con `Alt+164`, `Alt+160`, dead key US-Intl; grabar fixtures y cerrar comportamiento.
 - [x] **F1B-03** `SessionStore` + `SessionRunner` (signals, rAF coalescing, pausa por foco/visibilidad, cronómetro activo, cierre `completed/timeout/aborted/abandoned` + `tooShort`).
 - [x] **F1B-04** `KeyboardDiagram` SVG (ANSI US, estados, ARIA, numpad/flechas/nav).
-- [x] **F1B-05** `HandsOverlay` SVG + leyenda de dedos + instrucción textual + paletas daltonismo + `prefers-reduced-motion`.
+- [x] **F1B-05** Manos integradas en el SVG del teclado (`keyboard-hands`): reposo en fila base, dedo objetivo sobre la tecla, seguimiento de pulsaciones físicas, instrucción textual + paletas daltonismo + `prefers-reduced-motion`.
 - [x] **F1B-06** `TextTrack` (ventana visible, colores/iconos, chip de transposición, caret).
 - [x] **F1B-07** `WebAudioSynth`: click/error/transposition/complete/streak, volumen/mute, desbloqueo en gesto, fallback silencioso.
 - [x] **F1B-08** Lección guiada fila base + resultados + feedback; onboarding básico; verificación manual en 1280×720 y 1920×1080.

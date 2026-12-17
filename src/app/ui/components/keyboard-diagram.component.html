@@ -6,68 +6,141 @@
     [attr.aria-label]="i18n.t('practice.keyboardTitle')"
   >
     <title>{{ i18n.t('practice.keyboardTitle') }}</title>
-    @for (key of keys(); track key.code) {
-      <g
-        class="kb-key"
-        [class]="keyClasses(key)"
-        [attr.transform]="'translate(' + key.x + ' ' + key.y + ')'"
-        [attr.data-code]="key.code"
-      >
-        <title>{{ key.title }}</title>
-        <rect
-          class="kb-key-rect"
-          x="0"
-          y="0"
-          [attr.width]="rectWidth(key)"
-          [attr.height]="rectHeight(key)"
-          rx="0.16"
-          [attr.style]="keyStyle(key)"
-        ></rect>
-        @if (key.code === 'Space') {
-          <line
-            class="kb-key-legend"
-            x1="1.3"
-            [attr.y1]="key.h / 2 - 0.02"
-            [attr.x2]="key.w - 1.3"
-            [attr.y2]="key.h / 2 - 0.02"
-            stroke="currentColor"
-            stroke-width="0.055"
-            stroke-linecap="round"
-            opacity="0.45"
-          ></line>
-        } @else {
-          <text
-            class="kb-key-legend"
-            [attr.x]="labelX(key)"
-            [attr.y]="labelY(key)"
-            [attr.text-anchor]="'middle'"
-            [attr.font-size]="legendFontSize(key)"
+
+    <!-- Key surfaces stay below the hands so the fingertips appear on the keys. -->
+    <g class="kb-key-surfaces">
+      @for (key of keys(); track key.code) {
+        <g
+          class="kb-key"
+          [class]="keyClasses(key)"
+          [attr.transform]="'translate(' + key.x + ' ' + key.y + ')'"
+          [attr.data-code]="key.code"
+        >
+          <title>{{ key.title }}</title>
+          <rect
+            class="kb-key-rect"
+            x="0"
+            y="0"
+            [attr.width]="rectWidth(key)"
+            [attr.height]="rectHeight(key)"
+            rx="0.16"
+            [attr.style]="keyStyle(key)"
+          ></rect>
+          @if (key.fingerColorVar) {
+            <circle
+              class="kb-key-finger"
+              [attr.cx]="key.w - 0.22"
+              [attr.cy]="key.h - 0.2"
+              r="0.065"
+              [attr.fill]="key.fingerColorVar"
+              opacity="0.9"
+            ></circle>
+          }
+        </g>
+      }
+    </g>
+
+    @if (showHands()) {
+      <g class="kb-hands" aria-hidden="true">
+        @for (palm of palmPoses(); track palm.hand) {
+          <g
+            class="kb-hand-palm-group"
+            [class.is-active]="palm.active"
+            [attr.data-hand]="palm.hand"
           >
-            {{ key.legend }}
-          </text>
+            <rect
+              class="kb-hand-wrist"
+              [attr.x]="palm.x + palm.width * 0.22"
+              [attr.y]="palm.y + palm.height - 0.1"
+              [attr.width]="palm.width * 0.56"
+              height="0.85"
+              rx="0.3"
+            />
+            <rect
+              class="kb-hand-palm"
+              [attr.x]="palm.x"
+              [attr.y]="palm.y"
+              [attr.width]="palm.width"
+              [attr.height]="palm.height"
+              rx="0.68"
+            />
+          </g>
         }
-        @if (key.shiftLegend) {
-          <text
-            class="kb-key-shift"
-            x="0.16"
-            y="0.28"
-            text-anchor="start"
-            [attr.font-size]="shiftFontSize(key)"
+
+        @for (finger of handPoses(); track finger.id) {
+          <g
+            class="kb-hand-finger"
+            [class.is-active]="finger.active"
+            [class.is-pressed]="finger.pressed"
+            [attr.data-finger]="finger.id"
+            [attr.data-target-key]="finger.targetCode"
           >
-            {{ key.shiftLegend }}
-          </text>
-        }
-        @if (key.fingerColorVar) {
-          <circle
-            class="kb-key-finger"
-            [attr.cx]="key.w - 0.22"
-            [attr.cy]="key.h - 0.2"
-            r="0.065"
-            [attr.fill]="key.fingerColorVar"
-            opacity="0.9"
-          ></circle>
+            <title>{{ fingerTitle(finger) }}</title>
+            <path
+              class="kb-hand-finger-path"
+              [attr.d]="finger.path"
+              [attr.stroke]="finger.colorVar"
+              [attr.stroke-width]="finger.width"
+            />
+            <g class="kb-hand-fingertip" [style.transform]="finger.tipTransform">
+              @if (finger.active) {
+                <circle
+                  class="kb-hand-target-ring"
+                  [attr.r]="finger.tipRadius + 0.13"
+                  [attr.stroke]="finger.colorVar"
+                />
+              }
+              <circle
+                class="kb-hand-fingertip-dot"
+                [attr.r]="finger.tipRadius"
+                [attr.fill]="finger.colorVar"
+              />
+            </g>
+          </g>
         }
       </g>
     }
+
+    <!-- Legends are painted last so the translucent hands never hide a key label. -->
+    <g class="kb-key-labels" aria-hidden="true">
+      @for (key of keys(); track key.code) {
+        <g [attr.transform]="'translate(' + key.x + ' ' + key.y + ')'">
+          @if (key.code === 'Space') {
+            <line
+              class="kb-key-legend"
+              x1="1.3"
+              [attr.y1]="key.h / 2 - 0.02"
+              [attr.x2]="key.w - 1.3"
+              [attr.y2]="key.h / 2 - 0.02"
+              stroke="currentColor"
+              stroke-width="0.055"
+              stroke-linecap="round"
+              opacity="0.45"
+            ></line>
+          } @else {
+            <text
+              class="kb-key-legend"
+              [attr.x]="labelX(key)"
+              [attr.y]="labelY(key)"
+              [attr.text-anchor]="'middle'"
+              [attr.font-size]="legendFontSize(key)"
+            >
+              {{ key.legend }}
+            </text>
+          }
+          @if (key.shiftLegend) {
+            <text
+              class="kb-key-shift"
+              x="0.16"
+              y="0.28"
+              text-anchor="start"
+              [attr.font-size]="shiftFontSize(key)"
+            >
+              {{ key.shiftLegend }}
+            </text>
+          }
+        </g>
+      }
+    </g>
   </svg>
 </div>

@@ -52,6 +52,30 @@ test('lección guiada guarda progreso y desbloquea la siguiente', async ({ page 
   await expect(second.getByRole('button', { name: 'Practicar' })).toBeVisible();
 });
 
+test('las manos se alinean con las teclas y siguen el dedo objetivo', async ({ page }) => {
+  await completeOnboarding(page);
+  await page.locator('.quick-card.primary-card').click();
+  await expect(page).toHaveURL(/#\/practicar/);
+  await expect(page.locator('.kb-hand-finger')).toHaveCount(10);
+
+  // The first lesson starts with "a": the left pinky must be over KeyA.
+  const leftPinky = page.locator('.kb-hand-finger[data-finger="pinky-left"]');
+  const leftRing = page.locator('.kb-hand-finger[data-finger="ring-left"]');
+  await expect(leftPinky).toHaveAttribute('data-target-key', 'KeyA');
+  await expect(leftRing).toHaveAttribute('data-target-key', 'KeyS');
+
+  await page.keyboard.press('a');
+  await expect(page.locator('.next-key-chip kbd')).toHaveText('s');
+  await expect(leftRing).toHaveAttribute('data-target-key', 'KeyS');
+  await expect(leftRing).toHaveClass(/is-active/);
+
+  // A wrong physical key moves its assigned finger during the press feedback.
+  await page.keyboard.down('z');
+  await expect(leftPinky).toHaveAttribute('data-target-key', 'KeyZ');
+  await expect(leftPinky).toHaveClass(/is-pressed/);
+  await page.keyboard.up('z');
+});
+
 test('texto técnico con traducción bajo demanda, baseline y progreso', async ({ page }) => {
   await completeOnboarding(page);
   await page.getByRole('link', { name: 'Biblioteca', exact: true }).first().click();

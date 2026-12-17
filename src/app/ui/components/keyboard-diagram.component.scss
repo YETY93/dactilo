@@ -39,3 +39,64 @@
   stroke-dasharray: 0.14 0.09;
   fill: var(--key-next-bg);
 }
+
+/* Hands share the keyboard viewBox, so every fingertip is aligned to a real key. */
+.kb-hands {
+  pointer-events: none;
+}
+.kb-hand-palm,
+.kb-hand-wrist {
+  fill: var(--surface-2);
+  stroke: var(--border-strong);
+  stroke-width: 0.035;
+  opacity: 0.58;
+  transition:
+    opacity 160ms ease,
+    stroke 160ms ease;
+}
+.kb-hand-palm-group.is-active .kb-hand-palm,
+.kb-hand-palm-group.is-active .kb-hand-wrist {
+  stroke: var(--primary);
+  opacity: 0.78;
+}
+.kb-hand-finger-path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.3;
+  transition:
+    d 180ms ease,
+    opacity 140ms ease,
+    stroke-width 140ms ease;
+}
+.kb-hand-finger.is-active .kb-hand-finger-path {
+  opacity: 0.82;
+}
+.kb-hand-finger.is-pressed .kb-hand-finger-path {
+  opacity: 1;
+}
+.kb-hand-fingertip {
+  opacity: 0.38;
+  transition:
+    transform 180ms ease,
+    opacity 140ms ease;
+}
+.kb-hand-finger.is-active .kb-hand-fingertip {
+  opacity: 0.94;
+}
+.kb-hand-finger.is-pressed .kb-hand-fingertip {
+  opacity: 1;
+}
+.kb-hand-fingertip-dot {
+  stroke: color-mix(in srgb, var(--surface) 65%, transparent);
+  stroke-width: 0.035;
+}
+.kb-hand-target-ring {
+  fill: color-mix(in srgb, var(--surface) 35%, transparent);
+  stroke-width: 0.045;
+  stroke-dasharray: 0.12 0.08;
+  opacity: 0.9;
+}
+.kb-key-labels {
+  pointer-events: none;
+}

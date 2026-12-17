@@ -385,12 +385,9 @@
           [pressedKeyCode]="session.pressedKeyCode()"
           [flashErrorKey]="session.flashErrorKey()"
           [activeModifiers]="session.activeModifiers()"
+          [showHands]="showHands()"
+          [activeFingerIds]="session.nextFingerIds()"
         />
-
-        @if (showHands()) {
-          <div class="divider"></div>
-          <app-hands-overlay [activeFingerIds]="session.nextFingerIds()" />
-        }
       </aside>
     </div>
   }

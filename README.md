@@ -16,7 +16,7 @@ Entrenador personal de mecanografía **local-first** para teclado físico **ANSI
 **MVP completo (F0–F2C)** implementado y verificado:
 
 - **Teclado visual ANSI US 96 %** (101 teclas, numpad, flechas, navegación y fila de función) con tecla siguiente, pulsada, errónea, transposición, modificadores, zonas por dedo y ayuda de códigos Alt.
-- **Guía de manos y dedos** con SVG, instrucción textual, leyenda, paletas seguras para daltonismo y modos siempre / solo al error / oculta.
+- **Guía de manos y dedos integrada sobre el teclado**: cada dedo descansa en `A S D F / J K L ;`, se desplaza hasta la tecla objetivo y sigue también la pulsación física (incluidos errores). Manos translúcidas para no ocultar las letras, instrucción textual, paletas seguras para daltonismo y modos siempre / solo al error / oculta.
 - **Motor de mecanografía puro** (`src/app/domain/`): transposiciones adyacentes posicionales sin timers, diacríticos, mayúsculas, espacios, sustituciones, políticas `strict` / `tolerant` / `free`, pausa/reanudación, snapshot y métricas WPM/CPM/precisión/consistencia.
 - **Captura de entrada** por `keydown` (identidad física) + `input`/composición: códigos Alt (texto del SO o buffer interno fallback), dead keys, IME, bloqueo de pegado, sin doble conteo.
 - **Práctica**: onboarding con calibración opcional, ruta guiada en inglés, drills de español con ñ/tildes/signos y Alt codes, texto técnico bilingüe con traducción bajo demanda (`F2`, panel lateral u oculta), práctica adaptativa con SRS simplificado, “practicar solo lo fallado”, test de 60 s, texto personalizado.
@@ -61,9 +61,9 @@ En `npm run preview` (o en cualquier HTTPS/localhost con el build de producción
 ### Pruebas
 
 ```bash
-npm run test:ci            # 92 tests unitarios de dominio (Vitest)
+npm run test:ci            # 99 tests unitarios (dominio + geometría de manos, Vitest)
 npm run validate:content   # valida los 3 JSON semilla con Zod + reglas de autoría
-npm run e2e                # 6 tests E2E Playwright (5 flujos + auditoría axe WCAG 2.2 AA)
+npm run e2e                # 7 tests E2E Playwright (6 flujos + auditoría axe WCAG 2.2 AA)
 npm run format:check       # comprobación Prettier
 ```
 

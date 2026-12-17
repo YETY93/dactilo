@@ -19,13 +19,12 @@ import { SessionStore } from '../../../application/services/session.store';
 import { SettingsService } from '../../../application/services/settings.service';
 import { TextTrackComponent } from '../../components/text-track.component';
 import { KeyboardDiagramComponent } from '../../components/keyboard-diagram.component';
-import { HandsOverlayComponent } from '../../components/hands-overlay.component';
 import { type UiKey } from '../../../infrastructure/i18n/dictionaries';
 
 @Component({
   selector: 'app-practice',
   standalone: true,
-  imports: [RouterLink, TextTrackComponent, KeyboardDiagramComponent, HandsOverlayComponent],
+  imports: [RouterLink, TextTrackComponent, KeyboardDiagramComponent],
   templateUrl: './practice.component.html',
   styleUrl: './practice.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

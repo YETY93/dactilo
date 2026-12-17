@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import type { FingerId, LayoutKey, LayoutProfile } from '../../domain/model/contracts';
 import { ANSI_US_96_LAYOUT, FINGERS } from '../../domain/keyboard/layout-data';
 import { I18nService } from '../../infrastructure/i18n/i18n.service';
+import { buildFingerPoses, buildPalmPoses, type FingerPose } from './keyboard-hands';
 
 export type HeatmapMode = 'none' | 'volume' | 'error';
 
@@ -35,6 +36,21 @@ export class KeyboardDiagramComponent {
   });
   readonly heatmap = input<Record<string, { attempts: number; errors: number }> | null>(null);
   readonly heatmapMode = input<HeatmapMode>('none');
+  readonly showHands = input(false);
+  readonly activeFingerIds = input<readonly FingerId[]>([]);
+
+  readonly handPoses = computed(() =>
+    this.showHands()
+      ? buildFingerPoses({
+          layout: this.layout(),
+          activeFingerIds: this.activeFingerIds(),
+          nextKeyCode: this.nextKeyCode(),
+          pressedKeyCode: this.pressedKeyCode(),
+          altHintKeys: this.altHintKeys(),
+        })
+      : [],
+  );
+  readonly palmPoses = computed(() => buildPalmPoses(this.handPoses()));
 
   readonly maxVolume = computed(() => {
     const map = this.heatmap();
@@ -156,27 +172,10 @@ export class KeyboardDiagramComponent {
     return 0.13;
   }
 
-  fingerList(): { id: FingerId; label: string; color: string }[] {
-    const ids: FingerId[] = [
-      'pinky-left',
-      'ring-left',
-      'middle-left',
-      'index-left',
-      'thumb-left',
-      'thumb-right',
-      'index-right',
-      'middle-right',
-      'ring-right',
-      'pinky-right',
-    ];
-    const lang = this.i18n.lang();
-    return ids.map((id) => {
-      const finger = FINGERS[id];
-      return {
-        id,
-        label: lang === 'en' ? finger.labelEn : finger.labelEs,
-        color: `var(--finger-${id})`,
-      };
-    });
+  fingerTitle(pose: FingerPose): string {
+    const finger = FINGERS[pose.id];
+    const label = this.i18n.lang() === 'en' ? finger.labelEn : finger.labelEs;
+    const key = this.layout().keys.find((item) => item.code === pose.targetCode);
+    return `${label} → ${key?.legend || pose.targetCode}`;
   }
 }

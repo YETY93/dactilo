@@ -165,7 +165,7 @@ Las herramientas genéricas no muestran el teclado físico real, no explican qu�
 
 ### FR-02 — Guía de dedos y manos (M)
 
-**Descripción:** indicar antes de cada pulsación qué dedo usar y mostrar un overlay de manos con la mano/dedo activos, junto con la instrucción textual. Inspirado en la imagen de referencia del usuario (teclado con manos dibujadas, tecla `f` resaltada, texto "Escribe la tecla f con tu dedo índice izquierdo").
+**Descripción:** indicar antes de cada pulsación qué dedo usar y mostrar las manos integradas en el mismo SVG del teclado, con la mano/dedo activos sobre la tecla correspondiente y la instrucción textual. Inspirado en la imagen de referencia del usuario (teclado con manos dibujadas, tecla `f` resaltada, texto "Escribe la tecla f con tu dedo índice izquierdo").
 
 **Reglas de negocio:**
 - **RN-02.1 Mapa tecla→dedo.** Cada tecla física tiene `fingerId` y `hand`; el pulgar se asigna a `Space` (aceptado con izquierdo o derecho; el hint muestra "pulgar") y a `Alt` izq. para códigos Alt. El mapa completo ANSI US está en §6.3.
@@ -175,6 +175,7 @@ Las herramientas genéricas no muestran el teclado físico real, no explican qu�
 - **RN-02.5 Fallback sin SVG:** si el recurso de manos no carga o el usuario elige reducir detalle, mostrar etiqueta textual + punto en la tecla.
 - **RN-02.6 Shift cruzado:** para caracteres con Shift, sugerir el Shift del lado contrario a la mano de la tecla objetivo (teclas de mano izquierda → `ShiftRight`; teclas de mano derecha → `ShiftLeft`). Excepciones documentadas (p. ej. si el usuario tiene una configuración ergonómica distinta).
 - **RN-02.7 Códigos Alt:** al esperar un carácter producido por Alt code, mostrar la secuencia de teclas y dedos: mantener `AltLeft` con pulgar izquierdo y teclear dígitos con la mano derecha en el numpad (o fila numérica si el SO lo permite).
+- **RN-02.8 Manos sobre el teclado:** los dedos comparten el `viewBox` del teclado. En reposo se alinean con `A S D F` y `J K L ;`; el dedo objetivo se desplaza hasta el centro de la tecla siguiente (por ejemplo, meñique izquierdo sobre `KeyA`) y los pulgares se separan en los extremos de `Space`. Una pulsación física, incluso incorrecta, tiene prioridad temporal sobre la guía. Las manos son translúcidas y las leyendas se pintan encima para no ocultar caracteres.
 
 **Criterios de aceptación:**
 - AC-02.1 Al esperar `f`, se resalta índice izquierdo en manos, teclado y leyenda, con el texto correcto.
@@ -182,6 +183,7 @@ Las herramientas genéricas no muestran el teclado físico real, no explican qu�
 - AC-02.3 Un dedo sin teclas (no aplica) o tecla sin dedo produce aviso y fallback, nunca crash.
 - AC-02.4 Cambiar paleta recolorea teclado, manos y leyenda de forma consistente y mantiene contraste AA.
 - AC-02.5 El modo `always/error/hidden` persiste entre recargas.
+- AC-02.6 Al esperar `a`, el meñique izquierdo aparece sobre `KeyA`; al pasar a `s`, el anular izquierdo se desplaza a `KeyS` y el meñique vuelve a su posición base.
 
 ---
 
@@ -1095,7 +1097,7 @@ Por sesión se actualizan:
 |---|---|---|
 | Unitarias dominio | Motor (T-01..T-20), métricas §5.2, SRS §5.7, normalización, fingerMap, validador de layouts, validador de contenido, import/export migraciones | Vitest (o test runner del framework) |
 | Integración | Sesión completa con IndexedDB fake (`fake-indexeddb`), repositorios, transacciones de cierre de sesión, backup/restore, import markdown/JSON | Vitest + fake-indexeddb |
-| Componentes | KeyboardDiagram, HandsOverlay, TextTrack, Dashboard, TranslationPanel, Settings | Testing Library del framework |
+| Componentes | KeyboardDiagram (incluidas manos), keyboard-hands, TextTrack, Dashboard, TranslationPanel, Settings | Testing Library del framework |
 | E2E | UC-01..UC-14, flujos S1–S7, modo offline, export/import, teclado + puntero | Playwright (Chromium, Firefox, WebKit) |
 | Accesibilidad | axe en pantallas críticas, navegación por Tab, zoom, reduced motion | axe-core + Playwright |
 | Rendimiento | Latencia input, dashboard con 500 sesiones, render 10k chars | Benchmark instrumentado + Lighthouse |
@@ -1186,7 +1188,7 @@ Por sesión se actualizan:
 |---|---|---|---|
 | US-01 | Como usuario completo el onboarding y confirmo mi teclado/layout | UC-01 | F1 |
 | US-02 | Como usuario veo mi teclado ANSI US con la tecla siguiente, la pulsada y la errónea | FR-01 AC-01.1..01.6 | F1 |
-| US-03 | Como usuario veo qué dedo y mano debo usar (overlay estilo TypingClub) | FR-02 AC-02.1..02.5 | F1 |
+| US-03 | Como usuario veo qué dedo y mano debo usar, alineados sobre el teclado (estilo TypingClub) | FR-02 AC-02.1..02.6 | F1 |
 | US-04 | Como usuario practico la fila base en lecciones guiadas con bloqueo de errores | UC-02, FR-04.1 | F1 |
 | US-05 | Como usuario recibo feedback sonoro y visual configurable y de baja latencia | FR-07 | F1 |
 | US-06 | Como usuario detecto y corrijo mis transposiciones (`pagian`/`pagina`) con clasificación clara | FR-03, §5.3 | F1 |

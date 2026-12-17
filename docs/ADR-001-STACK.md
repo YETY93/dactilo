@@ -212,7 +212,7 @@ dactilo/
 │  │  │  ├─ i18n/                    # t(), catálogos es/en tipados
 │  │  │  └─ pwa/                     # SwUpdate prompt, online/offline status
 │  │  └─ ui/
-│  │     ├─ components/              # KeyboardDiagram, HandsOverlay, TextTrack, MetricsLive...
+│  │     ├─ components/              # KeyboardDiagram + keyboard-hands, TextTrack, MetricsLive...
 │  │     ├─ pages/                   # onboarding, practice, lessons, library, stats, settings
 │  │     └─ stores/                  # SessionStore, SettingsStore con signals
 ├─ tests/
@@ -435,7 +435,7 @@ IndexedDB (contentTexts) + importación runtime de MD/JSON/pegado (validación Z
 - **Estado de sesión:** un `SessionStore` (servicio Angular) que envuelve `TypingEngine` + `SessionRunner` y expone signals finas; no Redux/NgRx en MVP. El resto de pantallas usan signals locales y servicios de aplicación.
 - **Bucle de render:** `dispatch()` devuelve eventos → se encolan; un único `requestAnimationFrame` drena la cola y aplica cambios de señal/DOM coalescidos. A 12–15 cps hay 1–4 eventos/frame; blinda contra ráfagas y reflows múltiples.
 - **TextTrack:** renderiza solo la ventana visible (~3 líneas, ≤ ~400 spans reciclados); actualiza clases/`aria-*` solo de índices cambiados; caret por `transform: translate`; sin `innerHTML` de contenido de usuario.
-- **KeyboardDiagram / HandsOverlay:** SVG construido una vez desde `LayoutProfile` JSON; por pulsación solo alterna clases en 1–3 elementos. Nada de Canvas en MVP (SVG es escalable, estilable y accesible con `aria-label` por tecla). Animaciones bajo `prefers-reduced-motion`.
+- **KeyboardDiagram + keyboard-hands:** un único SVG construido desde `LayoutProfile`; teclas, manos y leyendas comparten `viewBox`. Los dedos descansan en la fila base y `buildFingerPoses` calcula su trayectoria hasta la tecla objetivo o física pulsada. Las manos son translúcidas y las leyendas se renderizan encima. Nada de Canvas en MVP; animaciones bajo `prefers-reduced-motion`.
 - **Métricas en vivo:** tick a 1 Hz (no por tecla). Audio inmediato fuera de rAF.
 - **i18n:** catálogos `ui/i18n/{es,en}.json` tipados con `satisfies` para que falten claves sea error de compilación; módulo `t()` propio o `@angular/localize` si se prefiere; eje idioma UI ≠ idioma contenido.
 - **Accesibilidad:** input real enfocable y accesible; instrucciones con `aria-describedby`; `aria-live="polite"` solo para hitos/cierre (nunca por tecla); estados no solo por color (subrayado/icono/patrón); foco visible; navegación completa por teclado; contraste AA; zoom 200 %; paletas de daltonismo. Auditoría axe en CI.
@@ -448,7 +448,7 @@ IndexedDB (contentTexts) + importación runtime de MD/JSON/pegado (validación Z
 |---|---|---|
 | Dominio (unit) | Vitest (builder Angular `@angular/build:unit-test`) + `fast-check` | TDD; tabla dorada SPEC §8.2 (T-01..T-20), property tests (cursor ≤ len, conservación de contadores, snapshots); cobertura dominio ≥ 90 % |
 | InputRouter | Vitest + **fixtures reales grabados** por navegador | Deduplicación Alt codes/dead keys/repeat/backspace/foco; no doble conteo; matrix Windows × Chrome/Edge/Firefox |
-| Componentes | Angular TestBed + Testing Library (si aporta) + `fake-indexeddb` + mock AudioContext + fake timers | KeyboardDiagram/HandsOverlay/TextTrack/SessionStore; señales y estados |
+| Componentes | Angular TestBed + Testing Library (si aporta) + `fake-indexeddb` + mock AudioContext + fake timers | KeyboardDiagram/keyboard-hands/TextTrack/SessionStore; señales, geometría de dedos y estados |
 | Integración | Vitest + `fake-indexeddb` | Repositorios, transacción de cierre de sesión, export/import, migraciones, import MD/JSON |
 | E2E | Playwright (Chromium/Firefox/WebKit) + axe-core | UC-01..UC-14, S1–S7, offline, export/import, teclado, a11y; 0 violaciones axe críticas/serias |
 | Rendimiento | Harness de 200 intenciones en ráfaga + rAF; Lighthouse CI | `dispatch` p95 ≤ 50 µs; frame p95 ≤ 16.7 ms a 12 cps; bundle ≤ objetivo/alarma; dashboard 500 sesiones < 200 ms |
@@ -510,7 +510,7 @@ IndexedDB (contentTexts) + importación runtime de MD/JSON/pegado (validación Z
 |---|---|---|
 | **F0 — Fundaciones** | Scaffold Angular 22, TS strict, lint, Vitest, CI, layout ANSI US JSON, tokens, reglas de capa | CI verde; build medido; `domain/` sin imports de Angular |
 | **F1A — Dominio puro** | `TypingEngine`, `ErrorClassifier`, `MetricsEngine`, normalización, fingerMap, `DrillGenerator`, scheduler SRS simplificado | ≥ 90 % cobertura dominio; T-01..T-20 verdes; `pagian`/`pagina` correcto |
-| **F1B — Entrada + práctica viva** | `InputRouter` + recorder + fixtures; `TextTrack`; `KeyboardDiagram`; `HandsOverlay`; práctica libre/lección guiada; sonido synth; onboarding básico | Fixtures 3 navegadores; frame p95 ≤ 16.7 ms; demo de lección |
+| **F1B — Entrada + práctica viva** | `InputRouter` + recorder + fixtures; `TextTrack`; `KeyboardDiagram` con manos integradas; práctica libre/lección guiada; sonido synth; onboarding básico | Fixtures 3 navegadores; frame p95 ≤ 16.7 ms; demo de lección |
 | **F2A — Persistencia e historial** | Dexie + repos + migraciones; resumen de sesión con `statsDelta`; stats/dashboard; export/import | Recarga conserva datos; roundtrip export/import; dashboard 500 sesiones < 200 ms |
 | **F2B — Contenido y lecciones** | Packs EN arquitectura + ES cuentos/drills; validador; import formulario/pegado/JSON; traducción/glosario; test cronometrado; "practicar solo lo fallado"; adaptativa + SRS simplificado; baseline técnico | ≥ 12 textos + 4 cuentos + 6 drills; importación validada; compuertas de lección E2E |
 | **F2C — PWA + a11y + pulido** | Service worker, offline real, accesibilidad AA, temas/paletas, onboarding completo, baseline técnico, validación usuario | Lighthouse ≥ 90; axe 0 críticos; offline 100 %; onboarding ≤ 3 min |
