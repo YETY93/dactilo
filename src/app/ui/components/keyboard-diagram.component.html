@@ -1,6 +1,7 @@
 <div class="kb-wrap" tabindex="0" role="group" [attr.aria-label]="i18n.t('practice.keyboardTitle')">
   <svg
     class="kb-svg"
+    [class.has-hands]="showHands()"
     [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height"
     role="img"
     [attr.aria-label]="i18n.t('practice.keyboardTitle')"
@@ -42,31 +43,6 @@
 
     @if (showHands()) {
       <g class="kb-hands" aria-hidden="true">
-        @for (palm of palmPoses(); track palm.hand) {
-          <g
-            class="kb-hand-palm-group"
-            [class.is-active]="palm.active"
-            [attr.data-hand]="palm.hand"
-          >
-            <rect
-              class="kb-hand-wrist"
-              [attr.x]="palm.x + palm.width * 0.22"
-              [attr.y]="palm.y + palm.height - 0.1"
-              [attr.width]="palm.width * 0.56"
-              height="0.85"
-              rx="0.3"
-            />
-            <rect
-              class="kb-hand-palm"
-              [attr.x]="palm.x"
-              [attr.y]="palm.y"
-              [attr.width]="palm.width"
-              [attr.height]="palm.height"
-              rx="0.68"
-            />
-          </g>
-        }
-
         @for (finger of handPoses(); track finger.id) {
           <g
             class="kb-hand-finger"
@@ -76,27 +52,39 @@
             [attr.data-target-key]="finger.targetCode"
           >
             <title>{{ fingerTitle(finger) }}</title>
+            @if (finger.active) {
+              <g class="kb-hand-fingertip" [style.transform]="finger.tipTransform">
+                <circle
+                  class="kb-hand-target-halo"
+                  [attr.r]="finger.tipRadius + 0.42"
+                  [attr.fill]="finger.colorVar"
+                />
+              </g>
+            }
+            <!-- Two strokes form a hollow, outlined finger instead of a solid line. -->
             <path
-              class="kb-hand-finger-path"
+              class="kb-hand-finger-outline"
               [attr.d]="finger.path"
               [attr.stroke]="finger.colorVar"
+              [attr.stroke-width]="finger.width + 0.045"
+            />
+            <path
+              class="kb-hand-finger-fill"
+              [attr.d]="finger.path"
+              [attr.stroke]="finger.fillVar"
               [attr.stroke-width]="finger.width"
             />
-            <g class="kb-hand-fingertip" [style.transform]="finger.tipTransform">
-              @if (finger.active) {
-                <circle
-                  class="kb-hand-target-ring"
-                  [attr.r]="finger.tipRadius + 0.13"
-                  [attr.stroke]="finger.colorVar"
-                />
-              }
-              <circle
-                class="kb-hand-fingertip-dot"
-                [attr.r]="finger.tipRadius"
-                [attr.fill]="finger.colorVar"
-              />
-            </g>
           </g>
+        }
+
+        <!-- Palm fill covers the finger roots so they emerge naturally from the hand. -->
+        @for (palm of palmPoses(); track palm.hand) {
+          <path
+            class="kb-hand-palm"
+            [class.is-active]="palm.active"
+            [attr.data-hand]="palm.hand"
+            [attr.d]="palm.path"
+          />
         }
       </g>
     }

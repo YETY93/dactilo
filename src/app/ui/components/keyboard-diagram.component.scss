@@ -40,63 +40,72 @@
   fill: var(--key-next-bg);
 }
 
-/* Hands share the keyboard viewBox, so every fingertip is aligned to a real key. */
+/* Outlined hands share the keyboard viewBox and stay aligned to real keys. */
 .kb-hands {
   pointer-events: none;
 }
-.kb-hand-palm,
-.kb-hand-wrist {
-  fill: var(--surface-2);
-  stroke: var(--border-strong);
-  stroke-width: 0.035;
-  opacity: 0.58;
+.kb-hand-palm {
+  fill: var(--hand-fill);
+  stroke: var(--hand-outline);
+  stroke-width: 0.045;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.82;
   transition:
     opacity 160ms ease,
     stroke 160ms ease;
 }
-.kb-hand-palm-group.is-active .kb-hand-palm,
-.kb-hand-palm-group.is-active .kb-hand-wrist {
-  stroke: var(--primary);
-  opacity: 0.78;
+.kb-hand-palm.is-active {
+  stroke: var(--hand-outline);
+  opacity: 0.94;
 }
-.kb-hand-finger-path {
+.kb-hand-finger-outline,
+.kb-hand-finger-fill {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.3;
   transition:
     d 180ms ease,
-    opacity 140ms ease,
+    stroke 140ms ease,
     stroke-width 140ms ease;
 }
-.kb-hand-finger.is-active .kb-hand-finger-path {
-  opacity: 0.82;
+.kb-hand-finger-outline {
+  opacity: 0.88;
 }
-.kb-hand-finger.is-pressed .kb-hand-finger-path {
+.kb-hand-finger-fill {
+  opacity: 0.92;
+}
+.kb-hand-finger.is-active .kb-hand-finger-outline,
+.kb-hand-finger.is-active .kb-hand-finger-fill,
+.kb-hand-finger.is-pressed .kb-hand-finger-outline,
+.kb-hand-finger.is-pressed .kb-hand-finger-fill {
   opacity: 1;
 }
 .kb-hand-fingertip {
-  opacity: 0.38;
+  opacity: 0.88;
   transition:
     transform 180ms ease,
     opacity 140ms ease;
 }
-.kb-hand-finger.is-active .kb-hand-fingertip {
-  opacity: 0.94;
-}
+.kb-hand-finger.is-active .kb-hand-fingertip,
 .kb-hand-finger.is-pressed .kb-hand-fingertip {
   opacity: 1;
 }
-.kb-hand-fingertip-dot {
-  stroke: color-mix(in srgb, var(--surface) 65%, transparent);
-  stroke-width: 0.035;
-}
-.kb-hand-target-ring {
-  fill: color-mix(in srgb, var(--surface) 35%, transparent);
-  stroke-width: 0.045;
-  stroke-dasharray: 0.12 0.08;
-  opacity: 0.9;
+.kb-hand-target-halo {
+  opacity: 0.12;
 }
 .kb-key-labels {
   pointer-events: none;
+}
+
+/* With hands visible, use the quiet reference style: gray keys, blue target. */
+.kb-svg.has-hands
+  .kb-key.is-finger:not(.is-next):not(.is-pressed):not(.is-error):not(.is-transposition):not(
+    .is-alt
+  )
+  .kb-key-rect {
+  stroke: var(--key-border);
+}
+.kb-svg.has-hands .kb-key-finger {
+  display: none;
 }
