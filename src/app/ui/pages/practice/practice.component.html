@@ -1,0 +1,397 @@
+<div class="page practice-page">
+  @if (!config() && !result()) {
+    <div class="empty-state">
+      <strong>{{ i18n.t('practice.noConfig') }}</strong>
+      <p>{{ i18n.t('practice.noConfigHint') }}</p>
+      <div class="row" style="margin-top: 0.75rem">
+        <a class="btn btn-primary" routerLink="/lecciones">{{ i18n.t('nav.lessons') }}</a>
+        <a class="btn btn-outline" routerLink="/biblioteca">{{ i18n.t('nav.library') }}</a>
+        <a class="btn btn-ghost" routerLink="/inicio">{{ i18n.t('nav.home') }}</a>
+      </div>
+    </div>
+  } @else if (result(); as record) {
+    <div class="page-header results-header">
+      <div>
+        <div class="eyebrow">{{ i18n.t('practice.kindLabel') }}</div>
+        <h1>{{ resultsTitle() }}</h1>
+        <p>
+          {{ config()?.title }}
+          @if (config()?.subtitle) {
+            · {{ config()?.subtitle }}
+          }
+        </p>
+      </div>
+      @if (record.kind !== 'calibration') {
+        <span
+          class="badge"
+          [class.badge-success]="record.status === 'completed'"
+          [class.badge-warning]="record.status === 'timeout' || record.status === 'aborted'"
+        >
+          {{
+            record.status === 'completed'
+              ? i18n.t('progress.statusCompleted')
+              : record.status === 'timeout'
+                ? i18n.t('progress.statusTimeout')
+                : i18n.t('progress.statusAborted')
+          }}
+        </span>
+      }
+    </div>
+
+    @if (record.kind === 'calibration') {
+      <div class="card stack calibration-card">
+        @if (record.tooShort) {
+          <div class="notice notice-warning">{{ i18n.t('practice.calibrationTooShort') }}</div>
+        } @else {
+          <p class="muted">{{ i18n.t('practice.calibrationBody') }}</p>
+          <div class="grid grid-3">
+            <div class="stat-card card card-flat">
+              <div class="stat-label">{{ i18n.t('practice.resultsWpmNet') }}</div>
+              <div class="stat-value">{{ round(record.metrics.netWpm) }}</div>
+              <div class="stat-hint">{{ i18n.t('common.wpm') }}</div>
+            </div>
+            <div class="stat-card card card-flat">
+              <div class="stat-label">{{ i18n.t('practice.resultsAccuracy') }}</div>
+              <div class="stat-value">{{ round(record.metrics.accuracy) }} %</div>
+            </div>
+            <div class="stat-card card card-flat">
+              <div class="stat-label">{{ i18n.t('practice.resultsTime') }}</div>
+              <div class="stat-value">{{ resultTime() }}</div>
+            </div>
+          </div>
+        }
+        @if (session.saveError()) {
+          <div class="notice notice-error">{{ session.saveError() }}</div>
+        }
+        <div class="row">
+          <button type="button" class="btn btn-primary" (click)="goHome()">
+            {{ i18n.t('practice.calibrationDone') }}
+          </button>
+          <button type="button" class="btn btn-outline" (click)="retryResult()">
+            {{ i18n.t('practice.retry') }}
+          </button>
+        </div>
+      </div>
+    } @else {
+      @if (record.tooShort) {
+        <div class="notice notice-warning" style="margin-bottom: 1rem">
+          {{ i18n.t('practice.tooShortNotice') }}
+        </div>
+      }
+      @if (session.saveError()) {
+        <div class="notice notice-error" style="margin-bottom: 1rem">
+          {{ i18n.t('practice.resultSavedError') }} {{ session.saveError() }}
+        </div>
+      }
+      @if (session.saved()) {
+        <div class="notice notice-success" style="margin-bottom: 1rem">
+          {{ i18n.t('practice.savedNotice') }}
+        </div>
+      }
+
+      <div class="grid grid-4 results-stats">
+        <div class="card stat-card">
+          <div class="stat-label">{{ i18n.t('practice.resultsWpmNet') }}</div>
+          <div class="stat-value">{{ round(record.metrics.netWpm) }}</div>
+          <div class="stat-hint">
+            {{ i18n.t('practice.resultsWpmGross') }}: {{ round(record.metrics.grossWpm) }}
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">{{ i18n.t('practice.resultsAccuracy') }}</div>
+          <div class="stat-value">{{ round(record.metrics.accuracy) }} %</div>
+          <div class="stat-hint">
+            {{
+              i18n.t('practice.charCount', {
+                correct: record.metrics.correctChars,
+                total: record.targetLength,
+              })
+            }}
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">{{ i18n.t('practice.resultsConsistency') }}</div>
+          <div class="stat-value">{{ consistencyText(record.metrics.consistency) }}</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">{{ i18n.t('practice.resultsTime') }}</div>
+          <div class="stat-value">{{ resultTime() }}</div>
+          <div class="stat-hint">
+            {{ i18n.t('practice.resultsCorrections') }}: {{ record.metrics.corrections }}
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top: 1rem">
+        <div class="card">
+          <h2 class="card-title">{{ i18n.t('practice.resultsBreakdown') }}</h2>
+          @if (errorRows().length === 0) {
+            <div class="notice notice-success">{{ i18n.t('practice.resultsNone') }}</div>
+          } @else {
+            <div class="stack-sm">
+              @for (row of errorRows(); track row.kind) {
+                <div class="row-between error-row">
+                  <span>{{ row.label }}</span>
+                  <span class="badge badge-danger">{{ row.count }}</span>
+                </div>
+              }
+            </div>
+          }
+        </div>
+        <div class="card result-actions-card">
+          <h2 class="card-title">{{ i18n.t('practice.resultsSubtitle') }}</h2>
+          <div class="row result-actions">
+            <button type="button" class="btn btn-primary" (click)="retryResult()">
+              {{ i18n.t('practice.retry') }}
+            </button>
+            @if (canPracticeFailed()) {
+              <button type="button" class="btn btn-soft" (click)="practiceFailed()">
+                {{ i18n.t('practice.practiceFailed') }}
+              </button>
+            }
+            @if (nextSegment() !== null) {
+              <button type="button" class="btn btn-primary" (click)="nextParagraph()">
+                {{ i18n.t('practice.nextParagraph') }}
+              </button>
+            }
+            @if (nextLesson(); as next) {
+              <button type="button" class="btn btn-primary" (click)="nextLessonPractice()">
+                {{ i18n.t('practice.nextLesson') }}
+              </button>
+            }
+            @if (record.kind === 'content') {
+              <a class="btn btn-outline" routerLink="/biblioteca">{{
+                i18n.t('practice.backToLibrary')
+              }}</a>
+            }
+            @if (record.kind === 'lesson' || record.kind === 'drill') {
+              <a class="btn btn-outline" routerLink="/lecciones">{{
+                i18n.t('practice.backToLessons')
+              }}</a>
+            }
+            <a class="btn btn-ghost" routerLink="/inicio">{{ i18n.t('practice.backHome') }}</a>
+          </div>
+        </div>
+      </div>
+    }
+  } @else if (config(); as cfg) {
+    <div class="practice-header">
+      <div>
+        <div class="eyebrow">{{ i18n.t('practice.sessionOf') }} · {{ policyLabel() }}</div>
+        <h1>{{ cfg.title }}</h1>
+        @if (cfg.subtitle) {
+          <p class="muted">{{ cfg.subtitle }}</p>
+        }
+      </div>
+      <div class="row practice-header-actions">
+        @if (hasTranslationAction()) {
+          <button
+            type="button"
+            class="btn btn-outline btn-sm"
+            [class.btn-soft]="showTranslation()"
+            (click)="toggleTranslation()"
+            [attr.aria-pressed]="showTranslation()"
+            [title]="i18n.t('practice.translationHint')"
+          >
+            {{
+              showTranslation() ? i18n.t('library.hideTranslation') : i18n.t('practice.translation')
+            }}
+            <kbd>{{ i18n.t('practice.f2Hint') }}</kbd>
+          </button>
+        }
+        @if (phase() === 'running') {
+          <button type="button" class="btn btn-outline btn-sm" (click)="pauseSession()">
+            {{ i18n.t('practice.pause') }} <kbd>Esc</kbd>
+          </button>
+        } @else if (phase() === 'paused') {
+          <button type="button" class="btn btn-primary btn-sm" (click)="resumeSession()">
+            {{ i18n.t('practice.resume') }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="practice-grid">
+      <div class="practice-main stack">
+        <div class="card card-tight live-metrics">
+          <div class="live-metric">
+            <span class="stat-label">{{ i18n.t('practice.liveWpm') }}</span>
+            <strong>{{ round(session.metrics()?.netWpm ?? 0) }}</strong>
+          </div>
+          <div class="live-metric">
+            <span class="stat-label">{{ i18n.t('practice.liveAccuracy') }}</span>
+            <strong>{{ round(session.metrics()?.accuracy ?? 100) }} %</strong>
+          </div>
+          <div class="live-metric">
+            <span class="stat-label">{{ i18n.t('practice.liveErrors') }}</span>
+            <strong [class.text-danger]="(snapshot()?.errorEvents ?? 0) > 0">{{
+              snapshot()?.errorEvents ?? 0
+            }}</strong>
+          </div>
+          <div class="live-metric">
+            <span class="stat-label">{{ timerLabel() }}</span>
+            <strong class="mono">{{ formattedTimer() }}</strong>
+          </div>
+          <div class="live-progress">
+            <div class="row-between small muted">
+              <span>{{ i18n.t('practice.progressLabel') }}</span>
+              <span>{{ session.progressPercent() }} %</span>
+            </div>
+            <div
+              class="progress"
+              role="progressbar"
+              [attr.aria-label]="i18n.t('practice.progressLabel')"
+              [attr.aria-valuenow]="session.progressPercent()"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div class="progress-fill" [style.width.%]="session.progressPercent()"></div>
+            </div>
+          </div>
+        </div>
+
+        @if (transpositionChipText()) {
+          <div class="notice notice-warning transposition-chip" role="status">
+            <span aria-hidden="true">⇄</span>
+            <span>{{ transpositionChipText() }}</span>
+          </div>
+        }
+
+        @if (showTranslation()) {
+          <section
+            class="card translation-panel"
+            aria-label="{{ i18n.t('practice.translationTitle') }}"
+          >
+            <div class="row-between">
+              <h2 class="card-title">{{ i18n.t('practice.translationTitle') }}</h2>
+              <button type="button" class="btn btn-ghost btn-sm" (click)="closeTranslationPanel()">
+                {{
+                  cfg.translationPolicy === 'side'
+                    ? i18n.t('common.close')
+                    : i18n.t('practice.resume')
+                }}
+              </button>
+            </div>
+            <p class="translation-text">{{ cfg.translation }}</p>
+            @if (cfg.glossary && cfg.glossary.length > 0) {
+              <div class="divider"></div>
+              <h3 class="glossary-title">{{ i18n.t('practice.glossary') }}</h3>
+              <dl class="glossary-list">
+                @for (item of cfg.glossary; track item.term) {
+                  <div>
+                    <dt>
+                      {{ item.term }} <span class="muted">→ {{ item.translation }}</span>
+                    </dt>
+                    @if (item.definition) {
+                      <dd>{{ item.definition }}</dd>
+                    }
+                  </div>
+                }
+              </dl>
+            }
+          </section>
+        }
+
+        <section
+          class="typing-surface"
+          (click)="onSurfaceClick()"
+          [attr.aria-label]="i18n.t('nav.practice')"
+        >
+          <input
+            #captureInput
+            class="typing-input"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            inputmode="text"
+            [attr.aria-label]="i18n.t('nav.practice')"
+            [attr.aria-describedby]="'practice-instruction'"
+          />
+          @if (snapshot(); as snap) {
+            <app-text-track [snapshot]="snap" />
+          }
+          @if (phase() === 'idle') {
+            <div class="start-hint" aria-hidden="true">
+              {{ i18n.t('practice.clickToStart') }}
+            </div>
+          }
+          @if (phase() === 'paused') {
+            <div
+              class="pause-overlay"
+              role="dialog"
+              aria-modal="true"
+              [attr.aria-label]="i18n.t('practice.paused')"
+            >
+              <div class="pause-card">
+                <h2>{{ i18n.t('practice.paused') }}</h2>
+                <p class="muted">{{ i18n.t('practice.pausedHint') }}</p>
+                <p class="small soft">{{ i18n.t('practice.translationHint') }}</p>
+                <div class="row pause-actions">
+                  <button type="button" class="btn btn-primary" (click)="resumeSession()">
+                    {{ i18n.t('practice.resume') }}
+                  </button>
+                  <button type="button" class="btn btn-outline" (click)="restartSession()">
+                    {{ i18n.t('practice.restart') }}
+                  </button>
+                  <button type="button" class="btn btn-ghost" (click)="finishSession()">
+                    {{ i18n.t('practice.finish') }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </section>
+
+        <p id="practice-instruction" class="sr-only">{{ instructions() }}</p>
+      </div>
+
+      <aside class="practice-guide card" [attr.aria-label]="i18n.t('practice.keyboardTitle')">
+        <div class="guide-head">
+          <div>
+            @if (fingerInstruction()) {
+              <p class="finger-instruction" aria-live="off">{{ fingerInstruction() }}</p>
+            } @else {
+              <p class="finger-instruction muted">{{ i18n.t('practice.keyboardTitle') }}</p>
+            }
+            @if (settings.settings().announceFingerHints && fingerInstruction()) {
+              <p class="sr-only" aria-live="polite">{{ fingerInstruction() }}</p>
+            }
+          </div>
+          <div class="next-key-chip">
+            <span class="stat-label">{{ i18n.t('practice.keyNext') }}</span>
+            <kbd>{{ displayKey() || '—' }}</kbd>
+          </div>
+        </div>
+
+        @if (altHint(); as hint) {
+          <div class="notice notice-info alt-hint" role="note">
+            <span>
+              {{
+                i18n.t('practice.altCodeHint', {
+                  char: hint.char,
+                  digits: hint.digits,
+                  code: hint.code,
+                })
+              }}
+            </span>
+          </div>
+        }
+
+        <app-keyboard-diagram
+          [nextKeyCode]="session.nextKeyCode()"
+          [altHintKeys]="altHintKeys()"
+          [pressedKeyCode]="session.pressedKeyCode()"
+          [flashErrorKey]="session.flashErrorKey()"
+          [activeModifiers]="session.activeModifiers()"
+        />
+
+        @if (showHands()) {
+          <div class="divider"></div>
+          <app-hands-overlay [activeFingerIds]="session.nextFingerIds()" />
+        }
+      </aside>
+    </div>
+  }
+</div>

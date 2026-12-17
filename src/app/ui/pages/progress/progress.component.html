@@ -1,0 +1,345 @@
+<div class="page progress-page">
+  <div class="page-header">
+    <div>
+      <div class="eyebrow">{{ i18n.t('nav.progress') }}</div>
+      <h1>{{ i18n.t('progress.title') }}</h1>
+      <p>{{ i18n.t('progress.subtitle') }}</p>
+    </div>
+    <div class="row">
+      <a class="btn btn-outline btn-sm" routerLink="/ajustes"
+        >{{ i18n.t('progress.export') }} / {{ i18n.t('progress.import') }}</a
+      >
+    </div>
+  </div>
+
+  @if (!hasStats()) {
+    <div class="empty-state">
+      <strong>{{ i18n.t('progress.noStats') }}</strong>
+      <p>{{ i18n.t('progress.historyEmpty') }}</p>
+      <a class="btn btn-primary btn-sm" routerLink="/lecciones">{{
+        i18n.t('lessons.startLesson')
+      }}</a>
+    </div>
+  } @else {
+    <div class="grid grid-4 overview-grid">
+      <div class="card stat-card">
+        <div class="stat-label">{{ i18n.t('progress.streak') }}</div>
+        <div class="stat-value">{{ progress.effectiveStreak() }}</div>
+        <div class="stat-hint">
+          {{ i18n.t('progress.bestStreak') }}: {{ progress.progress().streak.best }}
+        </div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">{{ i18n.t('progress.totalTime') }}</div>
+        <div class="stat-value" style="font-size: 1.35rem">
+          {{ formatMinutes(progress.progress().totals.activeMs) }}
+        </div>
+        <div class="stat-hint">
+          {{ i18n.t('progress.totalSessions') }}: {{ progress.validSessions().length }}
+        </div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">{{ i18n.t('progress.avgAccuracy') }}</div>
+        <div class="stat-value">
+          {{
+            progress.averageAccuracy() !== null ? round(progress.averageAccuracy()!) + ' %' : '—'
+          }}
+        </div>
+        <div class="stat-hint">
+          {{ i18n.t('progress.latestWpm') }}:
+          {{ progress.latestNetWpm() !== null ? round(progress.latestNetWpm()!) : '—' }}
+        </div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">{{ i18n.t('progress.baselineTech') }}</div>
+        @if (progress.progress().baseline.technical; as bt) {
+          <div class="stat-value">
+            {{ round(bt.wpmNet) }} <span class="stat-unit">{{ i18n.t('common.wpm') }}</span>
+          </div>
+          <div class="stat-hint">{{ round(bt.accuracy) }} % {{ i18n.t('common.accuracy') }}</div>
+        } @else {
+          <div class="stat-value muted" style="font-size: 0.98rem; font-weight: 600">—</div>
+          <div class="stat-hint">{{ i18n.t('home.baselineTechnicalHint') }}</div>
+        }
+      </div>
+    </div>
+
+    <div class="progress-columns">
+      <section class="card chart-card">
+        <div class="row-between">
+          <div>
+            <h2 class="card-title">{{ i18n.t('progress.evolution') }}</h2>
+            <p class="hint">{{ i18n.t('progress.evolutionHint') }}</p>
+          </div>
+          <div class="chart-legend small">
+            <span><i class="legend-line wpm"></i>{{ i18n.t('progress.evolutionWpm') }}</span>
+            <span><i class="legend-line acc"></i>{{ i18n.t('progress.evolutionAccuracy') }}</span>
+          </div>
+        </div>
+        @if (chart().hasData) {
+          <svg
+            class="evolution-svg"
+            [attr.viewBox]="'0 0 ' + chart().width + ' ' + chart().height"
+            role="img"
+            [attr.aria-label]="i18n.t('progress.evolution')"
+          >
+            <line x1="26" y1="16" x2="26" y2="130" class="chart-axis" />
+            <line x1="26" y1="130" x2="546" y2="130" class="chart-axis" />
+            @if (chart().wpmDots.length > 1) {
+              <polyline class="chart-line wpm" [attr.points]="chart().wpmPoints" fill="none" />
+              <polyline class="chart-line acc" [attr.points]="chart().accPoints" fill="none" />
+            }
+            @for (dot of chart().wpmDots; track $index) {
+              <circle class="chart-dot wpm" [attr.cx]="dot.x" [attr.cy]="dot.y" r="3.5">
+                <title>{{ round(dot.value) }} {{ i18n.t('common.wpm') }}</title>
+              </circle>
+            }
+            @for (dot of chart().accDots; track $index) {
+              <circle class="chart-dot acc" [attr.cx]="dot.x" [attr.cy]="dot.y" r="3">
+                <title>{{ round(dot.value) }} %</title>
+              </circle>
+            }
+          </svg>
+        } @else {
+          <p class="muted small">{{ i18n.t('progress.evolutionHint') }}</p>
+        }
+      </section>
+
+      <section class="card errors-card">
+        <h2 class="card-title">{{ i18n.t('progress.errorsByType') }}</h2>
+        <div class="stack-sm" style="margin-top: 0.6rem">
+          @for (row of errorRows(); track row.kind) {
+            <div class="error-bar-row">
+              <div class="row-between small">
+                <span>{{ row.label }}</span>
+                <strong>{{ row.count }}</strong>
+              </div>
+              <div class="progress" style="height: 6px">
+                <div
+                  class="progress-fill"
+                  [style.width.%]="(row.count / errorTotalMax()) * 100"
+                  [style.background]="
+                    row.kind === 'transposition' ? 'var(--warning)' : 'var(--danger)'
+                  "
+                ></div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+
+    <section class="card heatmap-card">
+      <div class="row-between">
+        <div>
+          <h2 class="card-title">{{ i18n.t('progress.heatmapTitle') }}</h2>
+          <p class="hint">{{ i18n.t('progress.heatmapHint') }}</p>
+        </div>
+        <div class="chip-row">
+          <button
+            type="button"
+            class="chip chip-button"
+            [class.active]="heatmapMode() === 'volume'"
+            (click)="setHeatmapMode('volume')"
+          >
+            {{ i18n.t('progress.heatmapVolume') }}
+          </button>
+          <button
+            type="button"
+            class="chip chip-button"
+            [class.active]="heatmapMode() === 'error'"
+            (click)="setHeatmapMode('error')"
+          >
+            {{ i18n.t('progress.heatmapError') }}
+          </button>
+        </div>
+      </div>
+      <div style="margin-top: 0.75rem">
+        <app-keyboard-diagram [heatmap]="heatmap()" [heatmapMode]="heatmapMode()" />
+      </div>
+      @if (progress.weakKeys().length > 0) {
+        <div class="weak-keys">
+          <span class="stat-label">{{ i18n.t('progress.weakKeys') }}</span>
+          <div class="chip-row">
+            @for (key of progress.weakKeys(); track key.keyId) {
+              <span class="chip"
+                ><span class="mono">{{ formatKeyId(key.keyId) }}</span> ·
+                {{ errorRate(key.attempts, key.errors) }} %</span
+              >
+            }
+          </div>
+        </div>
+      }
+    </section>
+
+    <div class="grid grid-3 weak-grid">
+      <section class="card">
+        <h2 class="card-title">{{ i18n.t('progress.weakBigrams') }}</h2>
+        @if (progress.weakBigrams().length === 0) {
+          <p class="muted small" style="margin-top: 0.4rem">—</p>
+        } @else {
+          <ul class="list-reset weak-list">
+            @for (item of progress.weakBigrams(); track item.bigram) {
+              <li>
+                <span class="mono">{{ item.bigram }}</span><span class="badge badge-warning"
+                  >{{ item.errors }}/{{ item.attempts }}</span
+                >
+              </li>
+            }
+          </ul>
+        }
+      </section>
+      <section class="card">
+        <h2 class="card-title">{{ i18n.t('progress.weakWords') }}</h2>
+        @if (progress.weakWords().length === 0) {
+          <p class="muted small" style="margin-top: 0.4rem">—</p>
+        } @else {
+          <ul class="list-reset weak-list">
+            @for (item of progress.weakWords(); track item.word) {
+              <li>
+                <span class="mono">{{ item.word }}</span><span class="badge badge-warning"
+                  >{{ item.errors }}/{{ item.attempts }}</span
+                >
+              </li>
+            }
+          </ul>
+        }
+      </section>
+      <section class="card baseline-summary">
+        <h2 class="card-title">{{ i18n.t('progress.baselineTyping') }}</h2>
+        @if (progress.progress().baseline.typing; as tb) {
+          <div class="baseline-number">
+            {{ round(tb.wpm) }} {{ i18n.t('common.wpm') }} · {{ round(tb.accuracy) }} %
+          </div>
+          <p class="hint">{{ i18n.t('progress.baselineTyping') }}</p>
+        } @else {
+          <p class="muted small">{{ i18n.t('home.noBaseline') }}</p>
+        }
+        <a class="btn btn-outline btn-sm" routerLink="/ajustes">{{
+          i18n.t('settings.recalibrateTyping')
+        }}</a>
+      </section>
+    </div>
+
+    <section class="card history-card">
+      <div class="row-between">
+        <h2 class="card-title">{{ i18n.t('progress.history') }}</h2>
+        <div class="chip-row">
+          @for (item of historyFilters; track item.value) {
+            <button
+              type="button"
+              class="chip chip-button"
+              [class.active]="historyFilter() === item.value"
+              (click)="setHistoryFilter(item.value)"
+            >
+              {{ i18n.t(item.labelKey) }}
+            </button>
+          }
+        </div>
+      </div>
+      @if (filteredSessions().length === 0) {
+        <p class="muted small" style="margin-top: 0.75rem">{{ i18n.t('progress.historyEmpty') }}</p>
+      } @else {
+        <div class="scroll-x" style="margin-top: 0.75rem">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>{{ i18n.t('progress.date') }}</th>
+                <th>{{ i18n.t('progress.session') }}</th>
+                <th class="num">{{ i18n.t('common.wpm') }}</th>
+                <th class="num">{{ i18n.t('common.accuracy') }}</th>
+                <th class="num">{{ i18n.t('common.errors') }}</th>
+                <th class="num">{{ i18n.t('progress.duration') }}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (session of filteredSessions(); track session.id) {
+                <tr>
+                  <td class="nowrap small muted">{{ formatDate(session.endedAt) }}</td>
+                  <td>
+                    <strong class="session-title">{{ session.title }}</strong>
+                    <div class="small muted">
+                      {{ kindLabel(session.kind) }} · {{ statusLabel(session.status) }}
+                    </div>
+                  </td>
+                  <td class="num">{{ round(session.metrics.netWpm) }}</td>
+                  <td class="num">{{ round(session.metrics.accuracy) }} %</td>
+                  <td class="num">{{ session.metrics.errorEvents }}</td>
+                  <td class="num">{{ formatDuration(session.durationActiveMs) }}</td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn btn-ghost btn-sm"
+                      (click)="toggleSession(session.id)"
+                      [attr.aria-expanded]="expandedId() === session.id"
+                    >
+                      {{
+                        expandedId() === session.id
+                          ? i18n.t('progress.hideDetail')
+                          : i18n.t('progress.showDetail')
+                      }}
+                    </button>
+                  </td>
+                </tr>
+                @if (expandedId() === session.id) {
+                  <tr class="detail-row">
+                    <td colspan="7">
+                      <div class="session-detail">
+                        <div class="row" style="gap: 0.5rem; flex-wrap: wrap">
+                          <span class="badge">{{ kindLabel(session.kind) }}</span>
+                          <span
+                            class="badge"
+                            [class.badge-success]="session.status === 'completed'"
+                            [class.badge-warning]="session.status !== 'completed'"
+                            >{{ statusLabel(session.status) }}</span
+                          >
+                          <span class="small muted"
+                            >{{ session.correctChars }} / {{ session.targetLength }} ·
+                            {{ session.metrics.correctChars }} chars</span
+                          >
+                        </div>
+                        <div style="margin-top: 0.6rem">
+                          <div class="stat-label">{{ i18n.t('progress.sessionErrors') }}</div>
+                          @if (session.errors.length === 0) {
+                            <p class="notice notice-success small" style="margin-top: 0.4rem">
+                              {{ i18n.t('progress.sessionNoErrors') }}
+                            </p>
+                          } @else {
+                            <ul class="list-reset error-list">
+                              @for (error of session.errors.slice(0, 20); track $index) {
+                                <li>
+                                  <span
+                                    class="badge"
+                                    [class.badge-warning]="error.errorKind === 'transposition'"
+                                    [class.badge-danger]="error.errorKind !== 'transposition'"
+                                    >{{ errorKindLabel(error.errorKind) }}</span
+                                  >
+                                  <span class="small">{{
+                                    i18n.t('progress.expectedGot', {
+                                      expected: error.expected,
+                                      got: error.got,
+                                    })
+                                  }}</span>
+                                </li>
+                              }
+                              @if (session.errors.length > 20) {
+                                <li class="small muted">
+                                  {{ i18n.t('progress.more', { n: session.errors.length - 20 }) }}
+                                </li>
+                              }
+                            </ul>
+                          }
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+</div>

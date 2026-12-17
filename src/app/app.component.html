@@ -1,0 +1,22 @@
+<router-outlet />
+
+@if (updateAvailable()) {
+  <div class="update-banner" role="status">
+    <span>{{ i18n.t('app.updateAvailable') }}</span>
+    <button type="button" class="btn btn-primary btn-sm" (click)="reloadForUpdate()">
+      {{ i18n.t('app.reload') }}
+    </button>
+  </div>
+}
+
+<div class="toast-region" aria-live="polite" aria-atomic="false">
+  @for (toast of toasts.toasts(); track toast.id) {
+    <div
+      class="toast"
+      [class.toast-success]="toast.tone === 'success'"
+      [class.toast-error]="toast.tone === 'error'"
+    >
+      {{ toast.text }}
+    </div>
+  }
+</div>

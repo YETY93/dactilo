@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+
+.kb-key.is-alt .kb-key-rect {
+  stroke: var(--primary);
+  stroke-width: 0.075;
+  stroke-dasharray: 0.16 0.1;
+  fill: var(--key-next-bg);
+}
+.kb-key.is-finger .kb-key-rect {
+  stroke: color-mix(in srgb, var(--finger-color) 55%, var(--key-border));
+  stroke-width: 0.045;
+}
+.kb-key.is-next .kb-key-rect,
+.kb-key.is-pressed .kb-key-rect,
+.kb-key.is-error .kb-key-rect,
+.kb-key.is-transposition .kb-key-rect {
+  stroke-width: 0.09;
+}
+.kb-key.is-next .kb-key-rect {
+  stroke: var(--key-next-border);
+  fill: var(--key-next-bg);
+}
+.kb-key.is-pressed .kb-key-rect {
+  stroke: var(--success);
+  fill: var(--key-pressed-bg);
+}
+.kb-key.is-error .kb-key-rect {
+  stroke: var(--key-error-border);
+  fill: var(--key-error-bg);
+}
+.kb-key.is-transposition .kb-key-rect {
+  stroke: var(--warning);
+  fill: var(--warning-soft);
+}
+.kb-key.is-alt .kb-key-rect {
+  stroke: var(--primary);
+  stroke-dasharray: 0.14 0.09;
+  fill: var(--key-next-bg);
+}

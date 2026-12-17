@@ -1,0 +1,73 @@
+:host {
+  display: block;
+}
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+}
+.lesson-card.is-locked {
+  box-shadow: none;
+  background: color-mix(in srgb, var(--surface) 75%, var(--surface-2));
+}
+.lesson-card.is-locked .lesson-number {
+  background: var(--surface-3);
+  color: var(--text-muted);
+}
+.lesson-card.is-done {
+  border-color: color-mix(in srgb, var(--success) 35%, var(--border));
+}
+.lesson-number {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+.lesson-card.is-done .lesson-number {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.lesson-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.lesson-body h3 {
+  font-size: 1rem;
+}
+.lesson-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.15rem;
+}
+.lesson-action {
+  flex: none;
+}
+.lock-mark {
+  font-size: 1rem;
+  opacity: 0.55;
+}
+.drill-card {
+  display: flex;
+  flex-direction: column;
+}
+.drill-card h3 {
+  font-size: 0.98rem;
+}

@@ -1,0 +1,133 @@
+<div class="page library-page">
+  <div class="page-header">
+    <div>
+      <div class="eyebrow">{{ i18n.t('nav.library') }}</div>
+      <h1>{{ i18n.t('library.title') }}</h1>
+      <p>{{ i18n.t('library.subtitle') }}</p>
+    </div>
+    <a class="btn btn-primary" routerLink="/biblioteca/agregar"
+      >＋ {{ i18n.t('library.addText') }}</a
+    >
+  </div>
+
+  <div class="library-toolbar card card-flat">
+    <div class="chip-row" role="group" aria-label="Filtros de biblioteca">
+      <button
+        type="button"
+        class="chip chip-button"
+        [class.active]="filter() === 'all'"
+        (click)="setFilter('all')"
+      >
+        {{ i18n.t('library.filterAll') }} <span class="chip-count">{{ counts().all }}</span>
+      </button>
+      <button
+        type="button"
+        class="chip chip-button"
+        [class.active]="filter() === 'architecture'"
+        (click)="setFilter('architecture')"
+      >
+        {{ i18n.t('library.filterArchitecture') }}
+        <span class="chip-count">{{ counts().architecture }}</span>
+      </button>
+      <button
+        type="button"
+        class="chip chip-button"
+        [class.active]="filter() === 'story'"
+        (click)="setFilter('story')"
+      >
+        {{ i18n.t('library.filterStory') }} <span class="chip-count">{{ counts().story }}</span>
+      </button>
+      <button
+        type="button"
+        class="chip chip-button"
+        [class.active]="filter() === 'favorites'"
+        (click)="setFilter('favorites')"
+      >
+        ★ {{ i18n.t('library.filterFavorites') }}
+        <span class="chip-count">{{ counts().favorites }}</span>
+      </button>
+    </div>
+    <label class="search-field">
+      <span class="sr-only">{{ i18n.t('library.searchPlaceholder') }}</span>
+      <input
+        class="input"
+        type="search"
+        [placeholder]="i18n.t('library.searchPlaceholder')"
+        [value]="search()"
+        (input)="onSearchInput($event)"
+      />
+    </label>
+  </div>
+
+  @if (content.loading()) {
+    <div class="card" style="margin-top: 1rem">
+      <p class="muted">{{ i18n.t('common.loading') }}</p>
+    </div>
+  } @else if (content.loadError()) {
+    <div class="notice notice-error" style="margin-top: 1rem">{{ content.loadError() }}</div>
+  } @else if (filteredTexts().length === 0) {
+    <div class="empty-state" style="margin-top: 1rem">
+      <strong>{{ i18n.t('library.noResults') }}</strong>
+      <p>{{ i18n.t('library.noResultsHint') }}</p>
+      <a class="btn btn-primary btn-sm" routerLink="/biblioteca/agregar">{{
+        i18n.t('library.addText')
+      }}</a>
+    </div>
+  } @else {
+    <div class="grid grid-3 library-grid">
+      @for (text of filteredTexts(); track text.id) {
+        <article class="card library-card" [class.is-story]="text.topic === 'story'">
+          <div class="row-between library-card-top">
+            <span
+              class="badge"
+              [class.badge-primary]="text.topic === 'architecture'"
+              [class.badge-warning]="text.topic === 'story'"
+            >
+              {{ topicLabel(text) }}
+            </span>
+            <button
+              type="button"
+              class="favorite-btn"
+              [class.is-active]="isFavorite(text)"
+              [attr.aria-label]="
+                isFavorite(text) ? i18n.t('library.unfavorite') : i18n.t('library.favorite')
+              "
+              [attr.aria-pressed]="isFavorite(text)"
+              (click)="toggleFavorite($event, text)"
+            >
+              {{ isFavorite(text) ? '★' : '☆' }}
+            </button>
+          </div>
+
+          <a class="library-card-link" [routerLink]="['/biblioteca', text.id]">
+            <h2>{{ displayTitle(text) }}</h2>
+            @if (i18n.lang() === 'es' && text.titleEs) {
+              <p class="library-original-title small muted">{{ text.title }}</p>
+            }
+            <p class="library-excerpt">
+              {{ text.segments[0]?.en }}
+            </p>
+          </a>
+
+          <div class="library-card-meta small muted">
+            <span class="badge">{{ levelLabel(text) }}</span>
+            @if (hasTranslation(text)) {
+              <span class="badge badge-info">EN → ES</span>
+            }
+            <span>{{ text.estimatedMinutes }} {{ i18n.t('common.minutes') }}</span>
+            <span>{{ i18n.t('library.wordsCount', { n: text.wordCount }) }}</span>
+          </div>
+
+          <div class="row-between library-card-footer">
+            <span class="small muted">{{
+              text.builtIn ? i18n.t('library.builtIn') : i18n.t('library.custom')
+            }}</span>
+            <a class="btn btn-soft btn-sm" [routerLink]="['/biblioteca', text.id]"
+              >{{ i18n.t('library.practice') }} →</a
+            >
+          </div>
+        </article>
+      }
+    </div>
+  }
+</div>

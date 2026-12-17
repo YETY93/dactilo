@@ -1,0 +1,65 @@
+<div class="hands-panel">
+  <div class="hands-visual">
+    <svg
+      class="hands-svg"
+      viewBox="0 0 420 190"
+      role="img"
+      [attr.aria-label]="i18n.t('practice.handsTitle')"
+    >
+      <title>{{ i18n.t('practice.handsTitle') }}</title>
+      <rect class="hand-palm" x="38" y="102" width="114" height="72" rx="30" />
+      <rect class="hand-palm" x="268" y="102" width="114" height="72" rx="30" />
+      <rect class="hand-wrist" x="62" y="160" width="66" height="30" rx="16" />
+      <rect class="hand-wrist" x="292" y="160" width="66" height="30" rx="16" />
+      @for (finger of fingers(); track finger.id) {
+        <g [attr.transform]="finger.rotate">
+          <rect
+            class="hand-finger"
+            [class.is-active]="finger.isActive"
+            [attr.x]="finger.x"
+            [attr.y]="finger.y"
+            [attr.width]="finger.w"
+            [attr.height]="finger.h"
+            [attr.rx]="finger.rx"
+            [attr.fill]="finger.colorVar"
+            [attr.opacity]="finger.isActive ? 1 : 0.36"
+          />
+          @if (finger.isActive) {
+            <rect
+              class="hand-finger-glow"
+              [attr.x]="finger.x - 2"
+              [attr.y]="finger.y - 2"
+              [attr.width]="finger.w + 4"
+              [attr.height]="finger.h + 4"
+              [attr.rx]="finger.rx + 2"
+              [attr.stroke]="finger.colorVar"
+            />
+          }
+        </g>
+      }
+      @if (activeKeyLabel()) {
+        <text class="hand-key-label" x="210" y="28" text-anchor="middle">
+          {{ activeKeyLabel() }}
+        </text>
+      }
+    </svg>
+  </div>
+  <div class="hands-info">
+    @if (activeLabel()) {
+      <div class="hands-active">
+        <span
+          class="hands-active-dot"
+          [style.background]="'var(--finger-' + (activeFingerIds()[0] ?? 'thumb') + ')'"
+        ></span>
+        <strong>{{ activeLabel() }}</strong>
+      </div>
+    }
+    <div class="finger-legend" aria-label="Leyenda de dedos">
+      @for (item of legend(); track item.id) {
+        <span [class.legend-active]="item.isActive">
+          <span class="finger-dot" [style.background]="item.colorVar"></span>{{ item.label }}
+        </span>
+      }
+    </div>
+  </div>
+</div>

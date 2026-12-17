@@ -1,0 +1,75 @@
+:host {
+  display: block;
+}
+
+.back-link {
+  margin-bottom: 0.75rem;
+}
+.detail-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+.detail-header h1 {
+  font-size: 1.65rem;
+}
+.italic {
+  font-style: italic;
+}
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-top: 0.35rem;
+}
+.detail-actions {
+  margin-top: 1rem;
+}
+.paragraph-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.paragraph-head {
+  align-items: center;
+}
+.paragraph-head .eyebrow {
+  margin: 0;
+}
+.paragraph-en {
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+.paragraph-translation {
+  border-left: 3px solid var(--primary);
+  padding: 0.1rem 0 0.1rem 0.85rem;
+  background: var(--surface-2);
+  border-radius: 0 8px 8px 0;
+  padding: 0.65rem 0.85rem;
+}
+.paragraph-translation p {
+  color: var(--text-muted);
+  line-height: 1.65;
+  font-size: 0.93rem;
+  margin-top: 0.2rem;
+}
+.detail-glossary {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.75rem 0 0;
+}
+.detail-glossary dt {
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+.detail-glossary dd {
+  margin: 0.1rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+.license-card {
+  line-height: 1.6;
+}

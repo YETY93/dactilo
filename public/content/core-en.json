@@ -1,0 +1,595 @@
+{
+  "schema": "ContentTextBundle@1",
+  "texts": [
+    {
+      "id": "arch-what-is-software-architecture",
+      "slug": "what-is-software-architecture",
+      "title": "What Software Architecture Really Is",
+      "titleEs": "Qué es realmente la arquitectura de software",
+      "language": "en",
+      "level": "beginner",
+      "difficulty": 1,
+      "topic": "architecture",
+      "tags": ["architecture", "fundamentals"],
+      "estimatedMinutes": 2,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "Software architecture is the set of decisions that shape a system. It defines how the code is organized, how the parts talk to each other, and where the important boundaries live. You cannot see architecture in a single file; you see it in the way changes spread through the system.", "es": "La arquitectura de software es el conjunto de decisiones que dan forma a un sistema. Define cómo se organiza el código, cómo se comunican sus partes y dónde viven las fronteras importantes. No se ve en un solo archivo; se ve en la forma en que los cambios se propagan por el sistema." },
+        { "index": 1, "en": "A good architecture does not try to predict every future need. Instead, it keeps the expensive decisions flexible and the everyday work simple. When a new feature arrives, the team should know exactly where it belongs. That clarity is worth more than any clever diagram.", "es": "Una buena arquitectura no intenta predecir cada necesidad futura. En lugar de eso, mantiene flexibles las decisiones costosas y simple el trabajo cotidiano. Cuando llega una funcionalidad nueva, el equipo debe saber exactamente dónde ubicarla. Esa claridad vale más que cualquier diagrama ingenioso." }
+      ],
+      "glossary": [
+        { "term": "software architecture", "translation": "arquitectura de software", "definition": "Conjunto de decisiones que definen la estructura de un sistema y las relaciones entre sus partes." },
+        { "term": "boundary", "translation": "frontera", "definition": "Línea que separa responsabilidades dentro de un sistema." },
+        { "term": "feature", "translation": "funcionalidad", "definition": "Capacidad del software que entrega valor al usuario." },
+        { "term": "flexibility", "translation": "flexibilidad", "definition": "Facilidad para cambiar el sistema sin romperlo." },
+        { "term": "system", "translation": "sistema", "definition": "Conjunto de componentes que colaboran para lograr un objetivo." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-separation-of-concerns",
+      "slug": "separation-of-concerns",
+      "title": "Separation of Concerns",
+      "titleEs": "Separación de responsabilidades",
+      "language": "en",
+      "level": "beginner",
+      "difficulty": 1,
+      "topic": "architecture",
+      "tags": ["architecture", "design-principles"],
+      "estimatedMinutes": 2,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "Separation of concerns means giving each piece of code one reason to change. A module that validates input, another that stores data, and another that draws the interface can evolve independently. When a rule changes, you touch one place, not ten.", "es": "La separación de responsabilidades consiste en darle a cada pieza de código una sola razón para cambiar. Un módulo que valida la entrada, otro que guarda datos y otro que dibuja la interfaz pueden evolucionar de forma independiente. Cuando cambia una regla, tocas un solo lugar, no diez." },
+        { "index": 1, "en": "The idea is old, but it still works. Well separated code is easier to read, easier to test, and easier to trust. Well drawn borders also make reviews lighter, because a small change stays a small diff. The hard part is drawing the lines, because concerns tend to hide behind convenience.", "es": "La idea es antigua, pero sigue funcionando. El código bien separado es más fácil de leer, de probar y de confiar. Las fronteras bien trazadas también aligeran las revisiones, porque un cambio pequeño queda como un diff pequeño. Lo difícil es trazar las líneas, porque las responsabilidades tienden a esconderse detrás de la comodidad." }
+      ],
+      "glossary": [
+        { "term": "concern", "translation": "responsabilidad", "definition": "Aspecto concreto del sistema, como validación o persistencia." },
+        { "term": "module", "translation": "módulo", "definition": "Unidad de código con una responsabilidad clara y limitada." },
+        { "term": "validation", "translation": "validación", "definition": "Verificación de que una entrada cumple las reglas esperadas." },
+        { "term": "interface", "translation": "interfaz", "definition": "Capa que el usuario ve y con la que interactúa." },
+        { "term": "code review", "translation": "revisión de código", "definition": "Lectura crítica de un cambio por parte de otro desarrollador." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-coupling-and-cohesion",
+      "slug": "coupling-and-cohesion",
+      "title": "Coupling and Cohesion",
+      "titleEs": "Acoplamiento y cohesión",
+      "language": "en",
+      "level": "beginner",
+      "difficulty": 1,
+      "topic": "architecture",
+      "tags": ["architecture", "design-principles"],
+      "estimatedMinutes": 2,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "Coupling describes how much two modules know about each other. High coupling means a change in one place forces changes somewhere else. Low coupling keeps modules ignorant of each other's details, so they can change on their own. Chatty interfaces, shared globals, and copy pasted helpers are the usual suspects.", "es": "El acoplamiento describe cuánto saben dos módulos uno del otro. Un acoplamiento alto significa que un cambio en un lugar obliga a cambiar otros. Un acoplamiento bajo mantiene los módulos ajenos a los detalles internos de los demás, de modo que pueden cambiar por separado. Las interfaces parlanchinas, las variables globales compartidas y los helpers copiados y pegados son los sospechosos habituales." },
+        { "index": 1, "en": "Cohesion describes how well the parts of one module belong together. A cohesive module does one thing with all its code focused on that goal. The rule of thumb is simple: aim for high cohesion inside modules and low coupling between them.", "es": "La cohesión describe qué tan bien encajan las partes de un módulo entre sí. Un módulo cohesionado hace una sola cosa y todo su código apunta a esa meta. La regla práctica es simple: busca alta cohesión dentro de los módulos y bajo acoplamiento entre ellos." }
+      ],
+      "glossary": [
+        { "term": "coupling", "translation": "acoplamiento", "definition": "Grado de dependencia entre dos módulos." },
+        { "term": "cohesion", "translation": "cohesión", "definition": "Grado en que las partes de un módulo persiguen un mismo objetivo." },
+        { "term": "dependency", "translation": "dependencia", "definition": "Relación en la que un módulo necesita a otro para funcionar." },
+        { "term": "global", "translation": "variable global", "definition": "Dato compartido por todo el programa que oculta dependencias." },
+        { "term": "rule of thumb", "translation": "regla práctica", "definition": "Guía simple basada en experiencia, no en medición exacta." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-hexagonal-ports-adapters",
+      "slug": "hexagonal-architecture-ports-and-adapters",
+      "title": "Hexagonal Architecture: Ports and Adapters",
+      "titleEs": "Arquitectura hexagonal: puertos y adaptadores",
+      "language": "en",
+      "level": "intermediate",
+      "difficulty": 2,
+      "topic": "architecture",
+      "tags": ["architecture", "hexagonal", "patterns"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "Hexagonal architecture, also called ports and adapters, puts the business logic at the center and keeps external tools at the edges. The core defines interfaces named ports, and each port has an adapter that connects it to the real world: a database, a web framework, or a message queue.", "es": "La arquitectura hexagonal, también llamada de puertos y adaptadores, coloca la lógica de negocio en el centro y mantiene las herramientas externas en los bordes. El núcleo define interfaces llamadas puertos, y cada puerto tiene un adaptador que lo conecta con el mundo real: una base de datos, un framework web o una cola de mensajes." },
+        { "index": 1, "en": "The payoff is freedom. Your domain code never imports a framework class, so you can test it fast, swap databases, or delay technical choices. Dependencies point inward: everything outside depends on the core, and the core depends on nothing but itself.", "es": "La ganancia es libertad. Tu código de dominio nunca importa una clase de un framework, así que puedes probarlo rápido, cambiar de base de datos o retrasar decisiones técnicas. Las dependencias apuntan hacia adentro: todo lo de afuera depende del núcleo, y el núcleo no depende de nada más que de sí mismo." },
+        { "index": 2, "en": "In practice, start with the core. Name the ports after business language, like OrderBook or PaymentGateway, and keep frameworks out of that vocabulary. In-memory adapters make the first tests instant, and real adapters arrive only when the product earns them.", "es": "En la práctica, empieza por el núcleo. Nombra los puertos con el lenguaje del negocio, como OrderBook o PaymentGateway, y mantén los frameworks fuera de ese vocabulario. Los adaptadores en memoria vuelven instantáneas las primeras pruebas, y los adaptadores reales llegan solo cuando el producto se los gana." }
+      ],
+      "glossary": [
+        { "term": "port", "translation": "puerto", "definition": "Interfaz definida por el núcleo del dominio para exponer una capacidad." },
+        { "term": "adapter", "translation": "adaptador", "definition": "Implementación concreta que conecta un puerto con una tecnología externa." },
+        { "term": "domain logic", "translation": "lógica de dominio", "definition": "Reglas de negocio independientes de la infraestructura y los frameworks." },
+        { "term": "framework", "translation": "framework", "definition": "Estructura de software que impone organización y flujo a la aplicación." },
+        { "term": "dependency inversion", "translation": "inversión de dependencias", "definition": "Principio que hace que las capas externas dependan de las internas." },
+        { "term": "message queue", "translation": "cola de mensajes", "definition": "Sistema que desacopla productores y consumidores mediante mensajes." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-solid-srp-ocp",
+      "slug": "solid-single-responsibility-and-open-closed",
+      "title": "SOLID: Single Responsibility and Open/Closed",
+      "titleEs": "SOLID: responsabilidad única y abierto/cerrado",
+      "language": "en",
+      "level": "intermediate",
+      "difficulty": 2,
+      "topic": "architecture",
+      "tags": ["architecture", "solid", "oop"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "The first SOLID principle says a class should have one reason to change. If a class parses invoices, validates taxes, and sends emails, three different teams can pull it in opposite directions. Split those jobs and each piece becomes small, clear, and easy to test.", "es": "El primer principio SOLID dice que una clase debe tener una sola razón para cambiar. Si una clase analiza facturas, valida impuestos y envía correos, tres equipos distintos pueden tirar de ella en direcciones opuestas. Divide esos trabajos y cada pieza será pequeña, clara y fácil de probar." },
+        { "index": 1, "en": "The second principle says code should be open for extension but closed for modification. You add new behavior by writing new code, not by editing the code that already works. Interfaces and polymorphism make room for the new without touching the old.", "es": "El segundo principio dice que el código debe estar abierto a la extensión pero cerrado a la modificación. Agregas comportamiento nuevo escribiendo código nuevo, sin editar el que ya funciona. Las interfaces y el polimorfismo hacen espacio para lo nuevo sin tocar lo viejo." },
+        { "index": 2, "en": "These two rules work best together. A class with one job is a safe place to extend, because the blast radius of a mistake stays tiny. Reviewers read less, juniors copy a good example, and the design stays boring in the way production code should be.", "es": "Estas dos reglas funcionan mejor juntas. Una clase con un solo oficio es un lugar seguro para extender, porque el radio de impacto de un error se mantiene diminuto. Los revisores leen menos, los principiantes copian un buen ejemplo y el diseño se mantiene aburrido, como debe ser el código de producción." }
+      ],
+      "glossary": [
+        { "term": "SOLID", "translation": "SOLID", "definition": "Cinco principios de diseño orientado a objetos para código mantenible." },
+        { "term": "single responsibility", "translation": "responsabilidad única", "definition": "Cada clase o módulo debe tener un solo motivo para cambiar." },
+        { "term": "open/closed", "translation": "abierto/cerrado", "definition": "Extender el comportamiento sin modificar el código existente." },
+        { "term": "polymorphism", "translation": "polimorfismo", "definition": "Capacidad de tratar distintos tipos con una misma interfaz." },
+        { "term": "interface", "translation": "interfaz", "definition": "Contrato que define qué operaciones ofrece un componente." },
+        { "term": "blast radius", "translation": "radio de impacto", "definition": "Extensión del daño cuando algo falla o cambia." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-solid-lsp-isp-dip",
+      "slug": "solid-lsp-isp-and-dependency-inversion",
+      "title": "SOLID: LSP, ISP, and Dependency Inversion",
+      "titleEs": "SOLID: LSP, ISP e inversión de dependencias",
+      "language": "en",
+      "level": "intermediate",
+      "difficulty": 2,
+      "topic": "architecture",
+      "tags": ["architecture", "solid", "oop"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "The remaining SOLID principles sharpen your contracts. The Liskov rule says a subtype must honor everything its parent promises, so any subclass can stand in without surprises. A subtype that throws on a basic question breaks every caller that trusted the parent. The interface rule says clients should not depend on methods they never call; split fat interfaces into small, focused ones.", "es": "Los principios SOLID restantes afilan tus contratos. La regla de Liskov dice que un subtipo debe cumplir todo lo que su padre promete, de modo que cualquier subclase pueda ocupar su lugar sin sorpresas. Un subtipo que lanza una excepción ante una pregunta básica rompe a todo el que confió en el padre. La regla de interfaz dice que los clientes no deben depender de métodos que nunca usan; divide las interfaces grandes en otras pequeñas y enfocadas." },
+        { "index": 1, "en": "Dependency inversion closes the set: high level policy should not depend on low level details. Define abstractions owned by the business code, and let infrastructure plug into them. A swapped adapter, a fake for tests, or a second implementation all slide in without ceremony. Your core stays clean, testable, and free from vendor choices.", "es": "La inversión de dependencias cierra el conjunto: la política de alto nivel no debe depender de los detalles de bajo nivel. Define abstracciones que pertenecen al código de negocio y deja que la infraestructura se conecte a ellas. Un adaptador reemplazado, un fake para las pruebas o una segunda implementación entran todos sin ceremonia. Tu núcleo queda limpio, comprobable y libre de decisiones de proveedor." }
+      ],
+      "glossary": [
+        { "term": "Liskov substitution", "translation": "sustitución de Liskov", "definition": "Un subtipo debe poder reemplazar a su tipo base sin romper el contrato." },
+        { "term": "interface segregation", "translation": "segregación de interfaz", "definition": "Prefiere varias interfaces pequeñas antes que una grande y difusa." },
+        { "term": "dependency inversion", "translation": "inversión de dependencias", "definition": "Las abstracciones del negocio no dependen de los detalles concretos." },
+        { "term": "abstraction", "translation": "abstracción", "definition": "Contrato general que oculta detalles de implementación." },
+        { "term": "contract", "translation": "contrato", "definition": "Acuerdo de comportamiento que un componente debe cumplir." },
+        { "term": "vendor", "translation": "proveedor", "definition": "Producto externo del que tu sistema depende." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-rest-api-design",
+      "slug": "designing-predictable-rest-apis",
+      "title": "Designing Predictable REST APIs",
+      "titleEs": "Diseño de APIs REST predecibles",
+      "language": "en",
+      "level": "intermediate",
+      "difficulty": 2,
+      "topic": "architecture",
+      "tags": ["architecture", "api", "rest"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "A predictable API feels boring in the best way. Resources have clear names, the same verbs mean the same things, and errors follow one shape everywhere. A new developer can guess the next endpoint without reading the docs, and that guess is often right. Nothing here is clever, and that is the point.", "es": "Una API predecible resulta aburrida en el mejor sentido. Los recursos tienen nombres claros, los mismos verbos significan lo mismo y los errores siguen una única forma en todas partes. Un desarrollador nuevo puede adivinar el siguiente endpoint sin leer la documentación, y su adivinaza suele ser correcta. Nada aquí es ingenioso, y esa es la idea." },
+        { "index": 1, "en": "Keep the URLs about nouns and let the methods carry the action. Use plural names, return proper status codes, and make pagination explicit. Consistency is a feature: it turns every endpoint you already know into a shortcut for the next one. Version loudly, deprecate slowly, and never quietly change what a field means.", "es": "Mantén las URL centradas en sustantivos y deja que los métodos lleven la acción. Usa nombres en plural, devuelve códigos de estado correctos y haz explícita la paginación. La consistencia es una funcionalidad: convierte cada endpoint que ya conoces en un atajo para el siguiente. Versiona con claridad, depreca despacio y nunca cambies en silencio lo que significa un campo." }
+      ],
+      "glossary": [
+        { "term": "resource", "translation": "recurso", "definition": "Entidad que la API expone, como un usuario o una factura." },
+        { "term": "endpoint", "translation": "endpoint", "definition": "URL concreta que la API ofrece para operar sobre recursos." },
+        { "term": "verb", "translation": "verbo", "definition": "Método HTTP que indica la acción: GET, POST, PUT o DELETE." },
+        { "term": "status code", "translation": "código de estado", "definition": "Código HTTP que resume el resultado de una solicitud." },
+        { "term": "pagination", "translation": "paginación", "definition": "División de colecciones grandes en páginas manejables." },
+        { "term": "deprecation", "translation": "deprecación", "definition": "Aviso formal de que una funcionalidad dejará de existir." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-idempotency-retries",
+      "slug": "idempotency-and-safe-retries",
+      "title": "Idempotency and Safe Retries",
+      "titleEs": "Idempotencia y reintentos seguros",
+      "language": "en",
+      "level": "advanced",
+      "difficulty": 4,
+      "topic": "architecture",
+      "tags": ["architecture", "api", "reliability"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "Networks fail in ugly ways. A request times out, the client retries, and the server may have already processed the first attempt. Without protection, one order becomes two, and one payment becomes two charges. Idempotency fixes this: performing the same operation twice must leave the system in the same state as performing it once.", "es": "Las redes fallan de formas desagradables. Una solicitud expira, el cliente reintenta y el servidor puede haber procesado ya el primer intento. Sin protección, un pedido se convierte en dos y un pago se convierte en dos cargos. La idempotencia resuelve esto: ejecutar la misma operación dos veces debe dejar el sistema en el mismo estado que ejecutarla una sola vez." },
+        { "index": 1, "en": "The common pattern is an idempotency key. The client sends a unique token with each logical operation; the server stores the result of that token and replays it on retries. Design every write endpoint as if a retry is guaranteed, because in production it is.", "es": "El patrón común es una clave de idempotencia. El cliente envía un token único con cada operación lógica; el servidor guarda el resultado asociado a ese token y lo devuelve en los reintentos. Diseña cada endpoint de escritura como si el reintento estuviera garantizado, porque en producción lo está." },
+        { "index": 2, "en": "Some operations are idempotent by nature: a PUT that stores a value, or a DELETE that answers the same on the second call. Others need help, so wrap them, store the outcome, and return the stored answer instead of running the job twice.", "es": "Algunas operaciones son idempotentes por naturaleza: un PUT que guarda un valor o un DELETE que responde lo mismo en la segunda llamada. Otras necesitan ayuda: envuélvelas, guarda el resultado y devuelve la respuesta almacenada en lugar de ejecutar el trabajo dos veces." }
+      ],
+      "glossary": [
+        { "term": "idempotency", "translation": "idempotencia", "definition": "Propiedad por la que repetir una operación no cambia el resultado final." },
+        { "term": "retry", "translation": "reintento", "definition": "Repetición automática de una solicitud que falló." },
+        { "term": "idempotency key", "translation": "clave de idempotencia", "definition": "Token único que identifica una operación lógica concreta." },
+        { "term": "timeout", "translation": "expiración de tiempo", "definition": "Límite de espera tras el cual se aborta una solicitud." },
+        { "term": "write endpoint", "translation": "endpoint de escritura", "definition": "Operación que modifica el estado del sistema." },
+        { "term": "duplicate", "translation": "duplicado", "definition": "Efecto no deseado de procesar dos veces la misma operación." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-transaction-boundaries",
+      "slug": "transaction-boundaries-in-business-services",
+      "title": "Transaction Boundaries in Business Services",
+      "titleEs": "Fronteras de transacción en servicios de negocio",
+      "language": "en",
+      "level": "advanced",
+      "difficulty": 4,
+      "topic": "architecture",
+      "tags": ["architecture", "transactions", "distributed-systems"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "A transaction is a promise: either every step happens or none does. Inside one database that promise is cheap. Across two services it becomes a distributed problem, and distributed transactions are slow, fragile, and hard to reason about under load.", "es": "Una transacción es una promesa: o todos los pasos ocurren o no ocurre ninguno. Dentro de una misma base de datos esa promesa es barata. Entre dos servicios se convierte en un problema distribuido, y las transacciones distribuidas son lentas, frágiles y difíciles de razonar bajo carga." },
+        { "index": 1, "en": "The practical answer is to shrink transactions. Put each business operation inside one service and one database boundary, then use events or compensations to coordinate the rest. Keep the strongest guarantees where the money moves, and accept eventual shape everywhere else.", "es": "La respuesta práctica es encoger las transacciones. Coloca cada operación de negocio dentro de un solo servicio y una sola frontera de base de datos, y luego usa eventos o compensaciones para coordinar el resto. Mantén las garantías más fuertes donde se mueve el dinero y acepta consistencia eventual en lo demás." },
+        { "index": 2, "en": "When a flow must span services, design the failure path first. Write down what happens when step three dies after step two committed, and make every step explicit, observable, and safe to retry. The plan you write before the outage is the one you will actually follow.", "es": "Cuando un flujo debe cruzar servicios, diseña primero el camino de falla. Escribe qué pasa cuando el paso tres muere después de que el paso dos confirmó, y haz que cada paso sea explícito, observable y seguro de reintentar. El plan que escribes antes de la caída es el que de verdad seguirás." }
+      ],
+      "glossary": [
+        { "term": "transaction", "translation": "transacción", "definition": "Unidad de trabajo que se aplica por completo o no se aplica nada." },
+        { "term": "distributed transaction", "translation": "transacción distribuida", "definition": "Transacción que abarca varios sistemas o bases de datos." },
+        { "term": "compensation", "translation": "compensación", "definition": "Operación que deshace un paso previo cuando el flujo falla." },
+        { "term": "event", "translation": "evento", "definition": "Mensaje que anuncia que algo ya sucedió en el dominio." },
+        { "term": "eventual consistency", "translation": "consistencia eventual", "definition": "Las réplicas convergen al mismo estado tras un breve retraso." },
+        { "term": "failure path", "translation": "camino de falla", "definition": "Comportamiento previsto del sistema cuando un paso falla." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-testing-pyramid",
+      "slug": "the-testing-pyramid-in-practice",
+      "title": "The Testing Pyramid in Practice",
+      "titleEs": "La pirámide de pruebas en la práctica",
+      "language": "en",
+      "level": "intermediate",
+      "difficulty": 2,
+      "topic": "architecture",
+      "tags": ["architecture", "testing"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "The testing pyramid asks for many fast unit tests, fewer integration tests, and a thin top of end to end checks. Unit tests run in milliseconds and pin down single pieces of logic. As you climb, each test gets slower and more brittle, so each level must be smaller.", "es": "La pirámide de pruebas pide muchas pruebas unitarias rápidas, menos pruebas de integración y una capa delgada de verificaciones de extremo a extremo. Las pruebas unitarias corren en milisegundos y fijan piezas individuales de lógica. Al subir, cada prueba se vuelve más lenta y más frágil, así que cada nivel debe ser más pequeño." },
+        { "index": 1, "en": "The pyramid is a budget, not a law. If your architecture isolates the domain, most logic needs no database and no network, and unit tests cover it well. Reserve the slow top for the few journeys that must work end to end, or the whole suite will hurt every commit. Speed is a feature of the suite too.", "es": "La pirámide es un presupuesto, no una ley. Si tu arquitectura aísla el dominio, la mayor parte de la lógica no necesita base de datos ni red, y las pruebas unitarias la cubren bien. Reserva la capa lenta superior para los pocos recorridos que deben funcionar de extremo a extremo, o toda la suite dolerá en cada commit. La velocidad también es una funcionalidad de la suite." }
+      ],
+      "glossary": [
+        { "term": "unit test", "translation": "prueba unitaria", "definition": "Prueba automática que verifica una pieza aislada de lógica." },
+        { "term": "integration test", "translation": "prueba de integración", "definition": "Prueba que verifica la colaboración entre componentes reales." },
+        { "term": "end to end test", "translation": "prueba de extremo a extremo", "definition": "Prueba que recorre el sistema completo como lo haría un usuario." },
+        { "term": "brittle", "translation": "frágil", "definition": "Que falla por cambios irrelevantes y exige mantenimiento." },
+        { "term": "suite", "translation": "suite", "definition": "Conjunto completo de pruebas de un proyecto." },
+        { "term": "domain", "translation": "dominio", "definition": "Núcleo de reglas de negocio propio del problema." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-caching-invalidation",
+      "slug": "caching-and-the-art-of-invalidation",
+      "title": "Caching and the Art of Invalidation",
+      "titleEs": "Caché y el arte de la invalidación",
+      "language": "en",
+      "level": "intermediate",
+      "difficulty": 2,
+      "topic": "architecture",
+      "tags": ["architecture", "performance", "caching"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "A cache trades freshness for speed. The first request computes a result; later requests reuse it. Done right, latency drops and load on the origin falls. Done wrong, users see stale data that no one can explain, and debugging becomes a haunting story.", "es": "Una caché intercambia frescura por velocidad. La primera solicitud calcula un resultado; las siguientes lo reutilizan. Bien hecha, la latencia baja y la carga del origen disminuye. Mal hecha, los usuarios ven datos viejos que nadie sabe explicar, y depurar se convierte en una historia de fantasmas." },
+        { "index": 1, "en": "The hard part is not storing; it is invalidating. Prefer short lifetimes over clever logic, write keys that name exactly what the value depends on, and delete entries when the source changes. Never cache a value you cannot explain how to expire.", "es": "Lo difícil no es guardar; es invalidar. Prefiere vidas cortas antes que lógica ingeniosa, escribe claves que nombren exactamente de qué depende el valor y borra las entradas cuando la fuente cambia. Nunca guardes en caché un valor del que no sepas explicar cómo expira." },
+        { "index": 2, "en": "Write-through caching keeps entries fresh on every update, at the cost of slower writes. Read-through caching fills entries on demand. Choose per use case, measure the hit rate, and remember that a cache you trust less than the source is a cache you can safely delete.", "es": "La caché de escritura simultánea mantiene las entradas frescas en cada actualización, al costo de escrituras más lentas. La caché de lectura simultánea llena las entradas bajo demanda. Elige por caso de uso, mide la tasa de aciertos y recuerda que una caché en la que confías menos que en la fuente es una caché que puedes borrar sin miedo." }
+      ],
+      "glossary": [
+        { "term": "cache", "translation": "caché", "definition": "Capa que guarda resultados para responder más rápido." },
+        { "term": "invalidation", "translation": "invalidación", "definition": "Acción de borrar o marcar una entrada que dejó de ser válida." },
+        { "term": "staleness", "translation": "antigüedad", "definition": "Retraso entre el dato mostrado y el dato real de la fuente." },
+        { "term": "key", "translation": "clave", "definition": "Identificador único de una entrada dentro de la caché." },
+        { "term": "lifetime", "translation": "tiempo de vida", "definition": "Duración máxima de una entrada antes de expirar." },
+        { "term": "hit rate", "translation": "tasa de aciertos", "definition": "Porcentaje de solicitudes resueltas por la caché." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-observability",
+      "slug": "logs-metrics-and-traces",
+      "title": "Logs, Metrics, and Traces",
+      "titleEs": "Registros, métricas y trazas",
+      "language": "en",
+      "level": "intermediate",
+      "difficulty": 2,
+      "topic": "architecture",
+      "tags": ["architecture", "observability", "operations"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "Observability is the ability to ask new questions about your system without shipping new code. Logs record events with context, metrics compress behavior into numbers, and traces follow one request across service boundaries. Together they answer what broke, where, and why.", "es": "La observabilidad es la capacidad de hacer preguntas nuevas sobre tu sistema sin enviar código nuevo. Los registros guardan eventos con contexto, las métricas comprimen el comportamiento en números y las trazas siguen una solicitud a través de las fronteras entre servicios. Juntos responden qué se rompió, dónde y por qué." },
+        { "index": 1, "en": "The order matters when production burns. Start with metrics to detect that something is wrong, then open traces to find the slow or failing hop, and read logs last for the fine detail. Structure all three, and make identifiers flow through every layer.", "es": "El orden importa cuando producción arde. Empieza con las métricas para detectar que algo va mal, abre las trazas para encontrar el salto lento o fallido y deja los registros para el detalle fino. Estructura los tres y haz que los identificadores fluyan por todas las capas." },
+        { "index": 2, "en": "Correlation is the quiet hero. Give every request an identifier at the edge, pass it along every hop, and stamp it on each log line. When the same id appears in a slow trace and an angry log, the investigation takes minutes instead of days.", "es": "La correlación es el héroe silencioso. Dale a cada solicitud un identificador en el borde, pásalo por cada salto y estampa en él cada línea de registro. Cuando el mismo id aparece en una traza lenta y en un registro furioso, la investigación toma minutos en lugar de días." }
+      ],
+      "glossary": [
+        { "term": "observability", "translation": "observabilidad", "definition": "Capacidad de entender el estado interno desde señales externas." },
+        { "term": "log", "translation": "registro", "definition": "Entrada estructurada que documenta un evento con contexto." },
+        { "term": "metric", "translation": "métrica", "definition": "Medición numérica del comportamiento a lo largo del tiempo." },
+        { "term": "trace", "translation": "traza", "definition": "Camino completo de una solicitud a través de varios servicios." },
+        { "term": "identifier", "translation": "identificador", "definition": "Valor único que conecta registros y trazas de una misma operación." },
+        { "term": "hop", "translation": "salto", "definition": "Paso de una solicitud entre dos componentes o servicios." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-event-driven-tradeoffs",
+      "slug": "event-driven-architecture-and-its-trade-offs",
+      "title": "Event-Driven Architecture and Its Trade-offs",
+      "titleEs": "Arquitectura orientada a eventos y sus compensaciones",
+      "language": "en",
+      "level": "advanced",
+      "difficulty": 4,
+      "topic": "architecture",
+      "tags": ["architecture", "events", "trade-offs"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "Event-driven systems decouple producers from consumers. A service publishes a fact, and any number of subscribers react without the publisher knowing they exist. Teams ship independently, spikes of load smooth out, and new features become a new subscription instead of a change to old code.", "es": "Los sistemas orientados a eventos desacoplan productores de consumidores. Un servicio publica un hecho y cualquier cantidad de suscriptores reaccionan sin que el publicador sepa que existen. Los equipos despliegan de forma independiente, los picos de carga se suavizan y las funcionalidades nuevas se convierten en suscripciones nuevas en lugar de cambios en código viejo." },
+        { "index": 1, "en": "The trade-offs are real. Ordering is not free, delivery is often at least once, and debugging follows a chain you cannot step through. When you choose events, invest early in schemas, replay, and dead letter queues, and reserve them for boundaries where loose coupling pays for itself.", "es": "Las compensaciones son reales. El orden no es gratis, la entrega suele ser al menos una vez y depurar persigue una cadena que no puedes recorrer paso a paso. Si eliges eventos, invierte temprano en esquemas, replay y colas de mensajes muertos, y resérvalos para fronteras donde el acoplamiento débil se paga solo." },
+        { "index": 2, "en": "Name events after facts in the past tense, like OrderPlaced or PaymentCaptured, and the whole team will read the flow without a diagram. Version the payload, keep it small, and let consumers own their own views of the data instead of sharing one giant model.", "es": "Nombra los eventos con hechos en pasado, como OrderPlaced o PaymentCaptured, y todo el equipo leerá el flujo sin necesidad de un diagrama. Versiona el payload, mantenlo pequeño y deja que cada consumidor tenga su propia vista de los datos en lugar de compartir un modelo gigante." }
+      ],
+      "glossary": [
+        { "term": "event", "translation": "evento", "definition": "Registro inmutable de algo que ya ocurrió en el dominio." },
+        { "term": "producer", "translation": "productor", "definition": "Componente que publica eventos." },
+        { "term": "consumer", "translation": "consumidor", "definition": "Componente que se suscribe y reacciona a los eventos." },
+        { "term": "at least once", "translation": "al menos una vez", "definition": "Garantía de entrega que admite duplicados y exige idempotencia." },
+        { "term": "replay", "translation": "replay", "definition": "Reprocesamiento de eventos históricos para reconstruir estado." },
+        { "term": "dead letter queue", "translation": "cola de mensajes muertos", "definition": "Cola donde caen los mensajes que no se pudieron procesar." },
+        { "term": "loose coupling", "translation": "acoplamiento débil", "definition": "Relación mínima entre componentes que solo comparten contratos." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-adr",
+      "slug": "architecture-decision-records",
+      "title": "Architecture Decision Records",
+      "titleEs": "Registros de decisiones de arquitectura",
+      "language": "en",
+      "level": "beginner",
+      "difficulty": 1,
+      "topic": "architecture",
+      "tags": ["architecture", "documentation", "process"],
+      "estimatedMinutes": 2,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "An architecture decision record is a short document that captures one choice: the context, the options, and the reason the team picked one path. It lives next to the code, so the answer survives the meeting and the memories.", "es": "Un registro de decisión de arquitectura es un documento breve que captura una elección: el contexto, las opciones y la razón por la que el equipo eligió un camino. Vive junto al código, de modo que la respuesta sobreviva a la reunión y a la memoria de quienes asistieron." },
+        { "index": 1, "en": "Good records save arguments. Six months later, when someone asks why the obvious idea was rejected, the document answers with the constraints of that moment instead of a shrug. Write them short, number them, and never let a big decision vanish into a chat thread.", "es": "Los buenos registros ahorran discusiones. Seis meses después, cuando alguien pregunte por qué se rechazó la idea obvia, el documento responde con las restricciones de aquel momento y no con un encogimiento de hombros. Escríbelos breves, numéralos y no permitas que una decisión grande se pierda en un chat." }
+      ],
+      "glossary": [
+        { "term": "decision record", "translation": "registro de decisión", "definition": "Documento breve que captura una decisión y su justificación." },
+        { "term": "context", "translation": "contexto", "definition": "Circunstancias y restricciones que rodean una decisión." },
+        { "term": "option", "translation": "opción", "definition": "Alternativa considerada antes de elegir." },
+        { "term": "constraint", "translation": "restricción", "definition": "Límite externo que condiciona la decisión." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-technical-debt",
+      "slug": "technical-debt-as-a-design-decision",
+      "title": "Technical Debt as a Design Decision",
+      "titleEs": "La deuda técnica como decisión de diseño",
+      "language": "en",
+      "level": "beginner",
+      "difficulty": 1,
+      "topic": "architecture",
+      "tags": ["architecture", "process", "quality"],
+      "estimatedMinutes": 2,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "Technical debt is not an insult; it is a loan you take on purpose. You ship a simpler solution now to learn faster or hit a date, and you record the cost you owe. Like any loan, debt helps when it is small, visible, and paid on a schedule.", "es": "La deuda técnica no es un insulto; es un préstamo que tomas con intención. Entregas una solución más simple ahora para aprender más rápido o cumplir una fecha, y registras el costo que debes. Como cualquier préstamo, la deuda ayuda cuando es pequeña, visible y se paga con un plan." },
+        { "index": 1, "en": "The danger is invisible debt that compounds. When shortcuts hide, every new feature pays interest, and the team slows down without knowing why. Keep a list, review it often, and decide with open eyes when to borrow more and when to pay back.", "es": "El peligro es la deuda invisible que se acumula. Cuando los atajos se esconden, cada funcionalidad nueva paga intereses y el equipo se frena sin saber por qué. Mantén una lista, revísala con frecuencia y decide con los ojos abiertos cuándo pedir más y cuándo pagar." }
+      ],
+      "glossary": [
+        { "term": "technical debt", "translation": "deuda técnica", "definition": "Costo futuro asumido al elegir una solución más simple hoy." },
+        { "term": "shortcut", "translation": "atajo", "definition": "Solución rápida que sacrifica calidad a corto plazo." },
+        { "term": "interest", "translation": "interés", "definition": "Costo adicional que la deuda agrega a cada cambio posterior." },
+        { "term": "principal", "translation": "capital", "definition": "Esfuerzo necesario para eliminar la deuda contraída." },
+        { "term": "refactoring", "translation": "refactorización", "definition": "Mejora de la estructura interna sin cambiar el comportamiento." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "arch-consistency-without-illusions",
+      "slug": "consistency-without-illusions",
+      "title": "Consistency Without Illusions",
+      "titleEs": "Consistencia sin ilusiones",
+      "language": "en",
+      "level": "advanced",
+      "difficulty": 4,
+      "topic": "architecture",
+      "tags": ["architecture", "distributed-systems", "consistency"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "Distributed systems force a choice about consistency. Strong consistency gives every reader the latest write, but it costs coordination that slows everything down. Eventual consistency removes that cost, yet readers may briefly see the past. Neither option is free; both are engineering decisions with a price attached.", "es": "Los sistemas distribuidos obligan a elegir un tipo de consistencia. La consistencia fuerte da a cada lector la última escritura, pero paga coordinación que todo lo frena. La consistencia eventual elimina ese costo, aunque los lectores pueden ver brevemente el pasado. Ninguna opción es gratis; ambas son decisiones de ingeniería con un precio distinto." },
+        { "index": 1, "en": "The mature move is honesty per use case. Money movement may deserve strong guarantees inside one boundary, while a product page can tolerate a few seconds of staleness. Name the guarantee at each boundary, measure it, and design the failure mode on purpose instead of discovering it at three in the morning. Write the contract down: what a reader may see, for how long, and what happens when the guarantee breaks.", "es": "La jugada madura es la honestidad por caso de uso. El movimiento de dinero puede merecer garantías fuertes dentro de una sola frontera, mientras que una página de producto tolera unos segundos de datos viejos. Nombra la garantía en cada frontera, mídela y diseña a propósito su modo de fallo, en lugar de descubrirlo a las tres de la mañana. Escribe el contrato: qué puede ver un lector, durante cuánto tiempo y qué pasa cuando la garantía se rompe." }
+      ],
+      "glossary": [
+        { "term": "strong consistency", "translation": "consistencia fuerte", "definition": "Toda lectura refleja la escritura confirmada más reciente." },
+        { "term": "eventual consistency", "translation": "consistencia eventual", "definition": "Las réplicas convergen tras un breve periodo de divergencia." },
+        { "term": "coordination", "translation": "coordinación", "definition": "Acuerdo entre nodos que ordena operaciones y frena el sistema." },
+        { "term": "staleness", "translation": "antigüedad", "definition": "Retraso entre el dato mostrado y el dato real de la fuente." },
+        { "term": "boundary", "translation": "frontera", "definition": "Límite donde se define y aplica una garantía de consistencia." },
+        { "term": "failure mode", "translation": "modo de fallo", "definition": "Comportamiento previsto del sistema cuando algo falla." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "story-the-clockmakers-apprentice",
+      "slug": "the-clockmakers-apprentice",
+      "title": "The Clockmaker's Apprentice",
+      "titleEs": "El aprendiz del relojero",
+      "language": "en",
+      "level": "beginner",
+      "difficulty": 1,
+      "topic": "story",
+      "tags": ["story", "original", "craft"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "In a small town between two hills, an old clockmaker took a young apprentice named Tom. The shop was full of ticking: wall clocks, pocket watches, and one tall clock that never spoke. Each morning Tom swept the floor and wound every piece, and each evening the master asked him a single question: what did you hear today?", "es": "En un pequeño pueblo entre dos colinas, un viejo relojero tomó como aprendiz a un joven llamado Tom. La tienda estaba llena de tic-tac: relojes de pared, relojes de bolsillo y un reloj alto que nunca hablaba. Cada mañana Tom barría el suelo y daba cuerda a cada pieza, y cada tarde el maestro le hacía una sola pregunta: ¿qué escuchaste hoy?" },
+        { "index": 1, "en": "Tom learned to clean gears, to oil pivots, and to listen before he touched anything. One winter day, the silent clock began to move again. The old man smiled and said he had never fixed it. He had only waited. Some problems, he told Tom, solve themselves when you finally understand what they are.", "es": "Tom aprendió a limpiar engranajes, a aceitar pivotes y a escuchar antes de tocar nada. Un día de invierno, el reloj silencioso volvió a moverse. El anciano sonrió y dijo que él nunca lo había reparado. Solo había esperado. Algunos problemas, le dijo a Tom, se resuelven solos cuando por fin entiendes qué son." }
+      ],
+      "glossary": [
+        { "term": "apprentice", "translation": "aprendiz", "definition": "Persona que aprende un oficio trabajando junto a un maestro." },
+        { "term": "clockmaker", "translation": "relojero", "definition": "Artesano que fabrica y repara relojes." },
+        { "term": "gear", "translation": "engranaje", "definition": "Rueda dentada que transmite movimiento dentro de un mecanismo." },
+        { "term": "pivot", "translation": "pivote", "definition": "Punto sobre el que gira una pieza del mecanismo." },
+        { "term": "to wind", "translation": "dar cuerda", "definition": "Ajustar el muelle de un reloj para que funcione." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "story-the-lighthouse-keeper",
+      "slug": "the-lighthouse-keeper",
+      "title": "The Lighthouse Keeper",
+      "titleEs": "La guardiana del faro",
+      "language": "en",
+      "level": "beginner",
+      "difficulty": 1,
+      "topic": "story",
+      "tags": ["story", "original", "sea"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "Marta kept the lighthouse on a black rock far from the port. Every evening she climbed the stairs, lit the great lamp, and wrote in a small notebook the ships she could see. In spring she painted the railing, and in fall she counted the gulls.", "es": "Marta cuidaba el faro en una roca negra lejos del puerto. Cada tarde subía las escaleras, encendía la gran lámpara y anotaba en un pequeño cuaderno los barcos que podía ver. En primavera pintaba la barandilla y en otoño contaba las gaviotas." },
+        { "index": 1, "en": "One autumn night the fog was so thick that no beam could pass. Marta rang the old bell until dawn, and the sailors guided themselves by her sound instead of her light. She learned that a good keeper offers more than one way to be found. The port still keeps her notebook, and some pages list ships no one else ever saw.", "es": "Una noche de otoño la niebla era tan espesa que ningún haz podía atravesarla. Marta hizo sonar la vieja campana hasta el amanecer, y los marineros se guiaron por su sonido en lugar de por su luz. Aprendió que una buena guardiana ofrece más de una forma de ser encontrada. El puerto aún guarda su cuaderno, y algunas páginas listan barcos que nadie más vio nunca." }
+      ],
+      "glossary": [
+        { "term": "lighthouse", "translation": "faro", "definition": "Torre con una luz que guía a los barcos cerca de la costa." },
+        { "term": "beam", "translation": "haz de luz", "definition": "Rayo de luz que proyecta el faro." },
+        { "term": "fog", "translation": "niebla", "definition": "Nube baja que reduce la visibilidad junto al mar." },
+        { "term": "railing", "translation": "barandilla", "definition": "Barra de protección en bordes y escaleras." },
+        { "term": "dawn", "translation": "amanecer", "definition": "Primera luz del día." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "story-the-cartographers-last-map",
+      "slug": "the-cartographers-last-map",
+      "title": "The Cartographer's Last Map",
+      "titleEs": "El último mapa del cartógrafo",
+      "language": "en",
+      "level": "intermediate",
+      "difficulty": 3,
+      "topic": "story",
+      "tags": ["story", "original", "maps"],
+      "estimatedMinutes": 4,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "The cartographer had drawn coastlines for forty years, and every map he sold was more accurate than the last. But there was one region he always left blank, a valley no traveler returned from. People said he feared it; his rivals said he was lazy. The town bought his maps anyway, because even his blanks were honest.", "es": "El cartógrafo había dibujado costas durante cuarenta años, y cada mapa que vendía era más preciso que el anterior. Pero había una región que siempre dejaba en blanco, un valle del que ningún viajero regresaba. Algunos decían que lo temía; sus rivales, que era perezoso. El pueblo compraba sus mapas de todos modos, porque hasta sus espacios en blanco eran honestos." },
+        { "index": 1, "en": "On his final winter, he drew that valley in full detail: rivers, cliffs, and a narrow path to the other side. He marked the path for those who would never see him again. When he finished, he folded the paper twice and sent it to the village school with no letter attached. A map, he wrote at the bottom, is not a claim about the world. It is a promise to the next traveler.", "es": "En su último invierno, dibujó aquel valle con todo detalle: ríos, acantilados y un sendero estrecho hacia el otro lado. Marcó el sendero para quienes nunca lo verían de nuevo. Cuando terminó, dobló el papel dos veces y lo envió a la escuela del pueblo sin carta alguna. Un mapa, escribió al pie, no es una afirmación sobre el mundo. Es una promesa al próximo viajero." }
+      ],
+      "glossary": [
+        { "term": "cartographer", "translation": "cartógrafo", "definition": "Persona que elabora mapas." },
+        { "term": "coastline", "translation": "costa", "definition": "Línea donde la tierra se encuentra con el mar." },
+        { "term": "cliff", "translation": "acantilado", "definition": "Pared rocosa vertical junto al mar." },
+        { "term": "blank", "translation": "espacio en blanco", "definition": "Zona de un mapa que se deja sin dibujar." },
+        { "term": "promise", "translation": "promesa", "definition": "Compromiso que se hace con otra persona." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "story-the-quiet-signal",
+      "slug": "the-quiet-signal",
+      "title": "The Quiet Signal",
+      "titleEs": "La señal silenciosa",
+      "language": "en",
+      "level": "intermediate",
+      "difficulty": 2,
+      "topic": "story",
+      "tags": ["story", "original", "radio"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "The radio station at the mountain pass received letters every week, but the operator never answered them. Her only job was to send one short tone at midnight, a signal that meant all is well. Travelers below counted on that tone the way farmers count on rain. The letters thanked her; she kept them all in a tin box under the desk.", "es": "La estación de radio del paso de montaña recibía cartas cada semana, pero la operadora nunca las respondía. Su única tarea era enviar un tono corto a medianoche, una señal que significaba que todo estaba bien. Los viajeros de abajo contaban con ese tono igual que los agricultores cuentan con la lluvia. Las cartas le daban las gracias; ella las guardaba todas en una caja de lata bajo el escritorio." },
+        { "index": 1, "en": "One autumn night the transmitter failed, and she had no way to send the tone. Instead of panicking, she climbed to the roof and lit the old lamp that had not been used in decades. It was not the agreed signal, but it was light, and light was enough. By morning the town had sent a doctor up the mountain.", "es": "Una noche de otoño el transmisor falló y no tuvo forma de enviar el tono. En lugar de entrar en pánico, subió al techo y encendió la vieja lámpara que llevaba décadas sin usarse. No era la señal acordada, pero era luz, y la luz bastó. Para el amanecer, el pueblo ya había enviado un médico montaña arriba." }
+      ],
+      "glossary": [
+        { "term": "operator", "translation": "operadora", "definition": "Persona que maneja un equipo o una estación." },
+        { "term": "tone", "translation": "tono", "definition": "Sonido breve con un significado acordado." },
+        { "term": "transmitter", "translation": "transmisor", "definition": "Aparato que envía señales de radio." },
+        { "term": "midnight", "translation": "medianoche", "definition": "Las doce de la noche." },
+        { "term": "tin box", "translation": "caja de lata", "definition": "Recipiente metálico para guardar objetos." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "story-a-room-full-of-clocks",
+      "slug": "a-room-full-of-clocks",
+      "title": "A Room Full of Clocks",
+      "titleEs": "Un cuarto lleno de relojes",
+      "language": "en",
+      "level": "beginner",
+      "difficulty": 1,
+      "topic": "story",
+      "tags": ["story", "original", "family"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "Elena's grandmother kept a room full of clocks: a rooster clock, a wooden train clock, a tiny clock inside a teacup. None of them showed the same time, and none of them were wrong, her grandmother said, because each one kept its own small promise of when to ring.", "es": "La abuela de Elena guardaba un cuarto lleno de relojes: un reloj de gallo, un reloj de tren de madera, un reloj diminuto dentro de una taza de té. Ninguno marcaba la misma hora y ninguno estaba mal, decía la abuela, porque cada uno cumplía su propia promesa de cuándo sonar." },
+        { "index": 1, "en": "When her grandmother died, Elena took the teacup clock home. It ran slow, about four minutes a day, but it never stopped. Years later she still sets her phone by it on purpose, just to remember that a little thing that keeps going can be trusted more than a perfect thing that does not.", "es": "Cuando la abuela murió, Elena se llevó a casa el reloj de la taza. Atrasaba, unos cuatro minutos al día, pero nunca se detenía. Años después todavía ajusta el teléfono con él a propósito, solo para recordar que una cosa pequeña que sigue andando puede inspirar más confianza que una cosa perfecta que no." }
+      ],
+      "glossary": [
+        { "term": "teacup", "translation": "taza de té", "definition": "Taza pequeña para servir té." },
+        { "term": "to ring", "translation": "sonar", "definition": "Producir un sonido, como hace un reloj o una campana." },
+        { "term": "to run slow", "translation": "atrasar", "definition": "Ir más lento que la hora correcta." },
+        { "term": "to trust", "translation": "confiar", "definition": "Creer que algo o alguien será fiable." },
+        { "term": "to set", "translation": "ajustar", "definition": "Poner la hora en un reloj o dispositivo." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "story-the-tortoise-and-the-hare",
+      "slug": "the-tortoise-and-the-hare",
+      "title": "The Tortoise and the Hare",
+      "titleEs": "La tortuga y la liebre",
+      "language": "en",
+      "level": "beginner",
+      "difficulty": 1,
+      "topic": "story",
+      "tags": ["story", "fable", "classic"],
+      "estimatedMinutes": 3,
+      "source": { "name": "Original Dactilo", "author": "Dactilo Project", "license": "CC-BY-4.0", "url": "" },
+      "segments": [
+        { "index": 0, "en": "A hare laughed at a tortoise for being slow, so the tortoise proposed a race. The hare sprinted ahead, looked back at the small trail of dust behind him, and decided there was time for a nap under a warm tree. The tortoise kept walking, one steady step after another.", "es": "Una liebre se rió de una tortuga por ser lenta, así que la tortuga propuso una carrera. La liebre se disparó hacia adelante, miró la pequeña estela de polvo que dejaba atrás y decidió que había tiempo para una siesta bajo un árbol cálido. La tortuga siguió caminando, un paso firme tras otro." },
+        { "index": 1, "en": "When the hare woke, the sun was low and the finish line was already crowded. The tortoise was there, tired but smiling. The hare never teased anyone again, at least not about speed. The field learned the oldest lesson in the book: steady beats fast when fast stops to rest.", "es": "Cuando la liebre despertó, el sol estaba bajo y la línea de meta ya estaba concurrida. La tortuga estaba ahí, cansada pero sonriendo. La liebre nunca volvió a burlarse de nadie, al menos no de la velocidad. El campo aprendió la lección más vieja del libro: lo constante vence a lo rápido cuando lo rápido se detiene a descansar." }
+      ],
+      "glossary": [
+        { "term": "tortoise", "translation": "tortuga", "definition": "Reptil de caparazón duro que camina despacio." },
+        { "term": "hare", "translation": "liebre", "definition": "Animal parecido al conejo, muy veloz." },
+        { "term": "race", "translation": "carrera", "definition": "Competencia para ver quién llega primero." },
+        { "term": "nap", "translation": "siesta", "definition": "Sueño corto durante el día." },
+        { "term": "steady", "translation": "constante", "definition": "Firme y sin interrupciones." }
+      ],
+      "createdAt": "2026-12-15T00:00:00.000Z",
+      "updatedAt": "2026-12-15T00:00:00.000Z"
+    }
+  ]
+}

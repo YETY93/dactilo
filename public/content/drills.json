@@ -1,0 +1,285 @@
+{
+  "schema": "DrillBundle@1",
+  "drills": [
+    {
+      "id": "en-home-row",
+      "title": "Fila base: ASDF JKL;",
+      "titleEn": "Home Row: ASDF JKL;",
+      "description": "Calienta los dedos en la fila base.",
+      "language": "en",
+      "kind": "lesson",
+      "level": "beginner",
+      "order": 1,
+      "policy": "strict",
+      "minAccuracy": 95,
+      "estimatedMinutes": 2,
+      "tags": ["home-row"],
+      "altCodeHints": false,
+      "targetTexts": [
+        "asdf jkl; asdf jkl; fjdk slaj fjdk slaj",
+        "a sad lad; ask dad; all fall; a lass adds salad",
+        "dad asks; jak falls; flasks fall; alas; sad lads"
+      ]
+    },
+    {
+      "id": "en-top-row",
+      "title": "Fila superior: QWERTY",
+      "titleEn": "Top Row: QWERTY",
+      "description": "Combina la fila superior con la fila base.",
+      "language": "en",
+      "kind": "lesson",
+      "level": "beginner",
+      "order": 2,
+      "policy": "strict",
+      "minAccuracy": 95,
+      "estimatedMinutes": 2,
+      "tags": ["top-row"],
+      "altCodeHints": false,
+      "targetTexts": [
+        "qwerty uiop qwertyuiop qwerty",
+        "the quiet writer wrote your quote",
+        "we try our power; two point; you were there"
+      ]
+    },
+    {
+      "id": "en-bottom-row",
+      "title": "Fila inferior: ZXCVBNM",
+      "titleEn": "Bottom Row: ZXCVBNM",
+      "description": "Entrena la fila inferior junto a las demás filas.",
+      "language": "en",
+      "kind": "lesson",
+      "level": "beginner",
+      "order": 3,
+      "policy": "strict",
+      "minAccuracy": 95,
+      "estimatedMinutes": 2,
+      "tags": ["bottom-row"],
+      "altCodeHints": false,
+      "targetTexts": [
+        "zxcv bnm zxcv bnm move cabin climb bank",
+        "the man can never come back from the bank",
+        "maybe a monkey moved between the boats"
+      ]
+    },
+    {
+      "id": "en-numbers-symbols",
+      "title": "Números y símbolos",
+      "titleEn": "Numbers and Symbols",
+      "description": "Practica dígitos y símbolos con Shift.",
+      "language": "en",
+      "kind": "lesson",
+      "level": "intermediate",
+      "order": 4,
+      "policy": "strict",
+      "minAccuracy": 95,
+      "estimatedMinutes": 3,
+      "tags": ["numbers", "symbols"],
+      "altCodeHints": false,
+      "targetTexts": [
+        "0123456789 987654321 25 50 100 1000",
+        "time: 09:45; date: 2026-12-15; room_7 ok?",
+        "cost = (25+30)/5; is_ready? yes! no!"
+      ]
+    },
+    {
+      "id": "en-common-bigrams",
+      "title": "Bigramas frecuentes en inglés",
+      "titleEn": "Common English Bigrams",
+      "description": "Encadena los pares de letras más frecuentes del inglés.",
+      "language": "en",
+      "kind": "lesson",
+      "level": "beginner",
+      "order": 5,
+      "policy": "strict",
+      "minAccuracy": 95,
+      "estimatedMinutes": 2,
+      "tags": ["bigrams"],
+      "altCodeHints": false,
+      "targetTexts": [
+        "th he in er an re on at en nd",
+        "ther with that here there where more",
+        "ent and tion ight over under after"
+      ]
+    },
+    {
+      "id": "en-common-words",
+      "title": "Palabras frecuentes en inglés",
+      "titleEn": "Common English Words",
+      "description": "Escribe las palabras más comunes del inglés.",
+      "language": "en",
+      "kind": "lesson",
+      "level": "intermediate",
+      "order": 6,
+      "policy": "strict",
+      "minAccuracy": 95,
+      "estimatedMinutes": 2,
+      "tags": ["common-words"],
+      "altCodeHints": false,
+      "targetTexts": [
+        "the of and to a in is you that it he was",
+        "for on are as with his they be at one have",
+        "this from or an by but not what all were we"
+      ]
+    },
+    {
+      "id": "en-tech-vocabulary",
+      "title": "Vocabulario técnico",
+      "titleEn": "Technical Vocabulary",
+      "description": "Teclea vocabulario técnico de backend y arquitectura.",
+      "language": "en",
+      "kind": "lesson",
+      "level": "intermediate",
+      "order": 7,
+      "policy": "strict",
+      "minAccuracy": 95,
+      "estimatedMinutes": 3,
+      "tags": ["vocabulary", "tech"],
+      "altCodeHints": false,
+      "targetTexts": [
+        "api http rest json soap url endpoint",
+        "idempotent retry transaction boundary contract adapter",
+        "throughput concurrency observability latency cache"
+      ]
+    },
+    {
+      "id": "en-short-paragraph",
+      "title": "Párrafo corto en inglés",
+      "titleEn": "Short Paragraph in English",
+      "description": "Escribe un párrafo corto con frases técnicas simples.",
+      "language": "en",
+      "kind": "lesson",
+      "level": "intermediate",
+      "order": 8,
+      "policy": "strict",
+      "minAccuracy": 95,
+      "estimatedMinutes": 3,
+      "tags": ["paragraph"],
+      "altCodeHints": false,
+      "targetTexts": [
+        "The service sends a request and waits for a response.",
+        "If the call fails, it retries with the same key.",
+        "Each retry is safe and never duplicates the order."
+      ]
+    },
+    {
+      "id": "es-ene-basico",
+      "title": "Español: ñ y Ñ",
+      "titleEn": "Spanish: enye (n with tilde)",
+      "description": "Practica la letra eñe en minúscula y mayúscula.",
+      "language": "es",
+      "kind": "drill",
+      "level": "beginner",
+      "order": 101,
+      "policy": "strict",
+      "minAccuracy": 95,
+      "estimatedMinutes": 2,
+      "tags": ["es", "enye"],
+      "altCodeHints": true,
+      "targetTexts": [
+        "mañana niño año España señal diseño otoño sueño",
+        "niño niña ñandú señora otoño pequeño sueño dueño",
+        "AÑO SEÑAL NIÑO NIÑA ESPAÑA ÑOÑO SUEÑO"
+      ]
+    },
+    {
+      "id": "es-acentos-basico",
+      "title": "Español: tildes",
+      "titleEn": "Spanish: acute accents",
+      "description": "Practica las tildes agudas en palabras comunes.",
+      "language": "es",
+      "kind": "drill",
+      "level": "beginner",
+      "order": 102,
+      "policy": "strict",
+      "minAccuracy": 95,
+      "estimatedMinutes": 2,
+      "tags": ["es", "accents"],
+      "altCodeHints": true,
+      "targetTexts": [
+        "página código música café árbol",
+        "lápiz teléfono rápido último también",
+        "ÁRBOL MÚSICA CÓDIGO PÁGINA TELÉFONO RÁPIDO"
+      ]
+    },
+    {
+      "id": "es-signos",
+      "title": "Español: ¿ ¡ ü",
+      "titleEn": "Spanish: opening marks and diaeresis",
+      "description": "Practica los signos de apertura y la u con diéresis.",
+      "language": "es",
+      "kind": "drill",
+      "level": "beginner",
+      "order": 103,
+      "policy": "strict",
+      "minAccuracy": 95,
+      "estimatedMinutes": 2,
+      "tags": ["es", "punctuation"],
+      "altCodeHints": true,
+      "targetTexts": [
+        "¿cómo estás? ¿qué quieres? ¿dónde está?",
+        "¡muy bien! ¡cuidado! ¡qué susto!",
+        "¡pingüino feliz! ¿vergüenza propia? ¡qué bien!"
+      ]
+    },
+    {
+      "id": "es-parejas",
+      "title": "Español: parejas que confunden",
+      "titleEn": "Spanish: confusing word pairs",
+      "description": "Distingue pares de palabras que se confunden por una tilde.",
+      "language": "es",
+      "kind": "drill",
+      "level": "beginner",
+      "order": 104,
+      "policy": "strict",
+      "minAccuracy": 95,
+      "estimatedMinutes": 2,
+      "tags": ["es", "word-pairs"],
+      "altCodeHints": true,
+      "targetTexts": [
+        "el él si sí mas más esta está",
+        "como cómo que qué papa papá pagina página",
+        "si él quiere, que venga; esta casa es más grande y papá está feliz"
+      ]
+    },
+    {
+      "id": "es-transposiciones",
+      "title": "Español: transposiciones frecuentes",
+      "titleEn": "Spanish: common transpositions",
+      "description": "Corrige transposiciones frecuentes como na/an, ia/ai y ue/eu.",
+      "language": "es",
+      "kind": "drill",
+      "level": "intermediate",
+      "order": 105,
+      "policy": "strict",
+      "minAccuracy": 95,
+      "estimatedMinutes": 2,
+      "tags": ["es", "transpositions"],
+      "altCodeHints": true,
+      "targetTexts": [
+        "página ventana familia gracias diario",
+        "nuevo juego escuela ciudad historia",
+        "na an ia ai ue eu: nada arena aire deuda aula"
+      ]
+    },
+    {
+      "id": "es-alt-codes",
+      "title": "Español: secuencias Alt",
+      "titleEn": "Spanish: Alt code sequences",
+      "description": "Frases con ñ y tildes para dominar las secuencias Alt.",
+      "language": "es",
+      "kind": "drill",
+      "level": "intermediate",
+      "order": 106,
+      "policy": "strict",
+      "minAccuracy": 95,
+      "estimatedMinutes": 3,
+      "tags": ["es", "alt-codes"],
+      "altCodeHints": true,
+      "targetTexts": [
+        "mañana código diseño España niño página",
+        "¿cómo estás? bien, ¿y tú? ¡muy bien!",
+        "el niño de España diseñó una página más"
+      ]
+    }
+  ]
+}

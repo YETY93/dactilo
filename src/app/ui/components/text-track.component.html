@@ -1,0 +1,24 @@
+<div
+  #container
+  class="typing-text"
+  role="text"
+  tabindex="0"
+  [attr.aria-label]="i18n.t('practice.targetLabel')"
+  aria-live="off"
+>
+  @for (item of chars(); track item.index) {
+    @if (item.char === '\n') {
+      <span class="ch-newline" aria-hidden="true"></span>
+    } @else {
+      <span
+        class="ch"
+        [class]="item.classes"
+        [attr.data-index]="item.index"
+        [attr.data-current]="item.current ? 'true' : null"
+        [attr.title]="item.title"
+        [attr.aria-current]="item.current ? 'true' : null"
+        >{{ item.char }}</span
+      >
+    }
+  }
+</div>

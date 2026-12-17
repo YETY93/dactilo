@@ -1,0 +1,229 @@
+:host {
+  display: block;
+}
+
+.practice-page {
+  max-width: 1240px;
+}
+
+.practice-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+}
+.practice-header h1 {
+  font-size: 1.55rem;
+}
+.practice-header p {
+  margin-top: 0.2rem;
+}
+.practice-header-actions {
+  align-items: center;
+}
+
+.practice-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.practice-main {
+  gap: 0.9rem;
+}
+
+.live-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  align-items: center;
+}
+.live-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.live-metric strong {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.live-progress {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.transposition-chip {
+  font-weight: 600;
+  align-items: center;
+}
+
+.translation-panel .translation-text {
+  margin-top: 0.4rem;
+  line-height: 1.65;
+  color: var(--text);
+  font-size: 0.96rem;
+}
+.glossary-title {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+  margin-bottom: 0.4rem;
+}
+.glossary-list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+.glossary-list dt {
+  font-weight: 650;
+  font-size: 0.88rem;
+}
+.glossary-list dd {
+  margin: 0.1rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.typing-surface {
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.type-surface .typing-text {
+  max-height: 310px;
+}
+.start-hint {
+  margin-top: 0.8rem;
+  font-size: 0.82rem;
+  color: var(--primary-strong);
+  font-weight: 600;
+}
+
+.pause-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(6px);
+}
+.pause-card {
+  width: min(440px, 100%);
+  text-align: center;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.pause-actions {
+  justify-content: center;
+  margin-top: 0.35rem;
+}
+
+.practice-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 0.9rem 1.25rem;
+  align-items: center;
+  padding: 1.1rem 1.25rem;
+}
+.guide-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.next-key-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+}
+.next-key-chip kbd {
+  font-size: 1.2rem;
+  padding: 0.18rem 0.65rem;
+  border-radius: 8px;
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-weight: 750;
+  min-width: 2.21rem;
+  text-align: center;
+}
+.alt-hint {
+  grid-column: 1 / -1;
+  font-size: 0.84rem;
+}
+.practice-guide app-keyboard-diagram {
+  grid-column: 1;
+  min-width: 0;
+}
+.practice-guide .divider {
+  display: none;
+}
+.practice-guide app-hands-overlay {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.results-header {
+  margin-bottom: 1rem;
+}
+.results-stats {
+  margin-bottom: 0.5rem;
+}
+.error-row {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.error-row:last-child {
+  border-bottom: 0;
+}
+.result-actions {
+  margin-top: 0.5rem;
+}
+.result-actions-card {
+  display: flex;
+  flex-direction: column;
+}
+.calibration-card {
+  gap: 1rem;
+}
+
+@media (max-width: 1020px) {
+  .practice-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .practice-guide app-keyboard-diagram,
+  .practice-guide app-hands-overlay {
+    grid-column: 1;
+  }
+  .practice-guide .divider {
+    display: block;
+  }
+}
+
+@media (max-width: 700px) {
+  .live-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .practice-header h1 {
+    font-size: 1.3rem;
+  }
+}

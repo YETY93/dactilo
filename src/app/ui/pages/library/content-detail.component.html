@@ -1,0 +1,150 @@
+<div class="page page-narrow detail-page">
+  <a class="btn btn-ghost btn-sm back-link" routerLink="/biblioteca"
+    >← {{ i18n.t('library.backToLibrary') }}</a
+  >
+
+  @if (!text() && content.loading()) {
+    <div class="card">
+      <p class="muted">{{ i18n.t('common.loading') }}</p>
+    </div>
+  } @else if (text(); as item) {
+    <header class="detail-header card">
+      <div class="row" style="gap: 0.5rem; margin-bottom: 0.5rem">
+        <span
+          class="badge"
+          [class.badge-primary]="item.topic === 'architecture'"
+          [class.badge-warning]="item.topic === 'story'"
+          >{{ topicLabel(item) }}</span
+        >
+        <span class="badge">{{ levelLabel(item) }}</span>
+        <span class="badge">{{
+          item.builtIn ? i18n.t('library.builtIn') : i18n.t('library.custom')
+        }}</span>
+        @if (item.segments.some((s) => !!s.es)) {
+          <span class="badge badge-info">EN → ES</span>
+        }
+      </div>
+      <h1>{{ displayTitle(item) }}</h1>
+      @if (i18n.lang() === 'es' && item.titleEs) {
+        <p class="muted italic">{{ item.title }}</p>
+      }
+      <div class="detail-meta small muted">
+        <span>{{ item.estimatedMinutes }} {{ i18n.t('common.minutes') }}</span>
+        <span>{{ i18n.t('library.wordsCount', { n: item.wordCount }) }}</span>
+        <span>{{ i18n.t('library.source') }}: {{ sourceLine(item) }}</span>
+      </div>
+      @if (item.tags.length > 0) {
+        <div class="chip-row" style="margin-top: 0.65rem">
+          @for (tag of item.tags; track tag) {
+            <span class="badge">#{{ tag }}</span>
+          }
+        </div>
+      }
+
+      <div class="row detail-actions">
+        <button type="button" class="btn btn-primary" (click)="practiceSegment(item, 0)">
+          {{ i18n.t('library.practiceAll') }}
+        </button>
+        @if (item.segments.some((s) => !!s.es)) {
+          <button type="button" class="btn btn-outline" (click)="toggleTranslation()">
+            {{
+              showTranslation()
+                ? i18n.t('library.hideTranslation')
+                : i18n.t('library.showTranslation')
+            }}
+          </button>
+        }
+        <button
+          type="button"
+          class="btn btn-outline btn-icon"
+          [attr.aria-label]="favorite() ? i18n.t('library.unfavorite') : i18n.t('library.favorite')"
+          [attr.aria-pressed]="favorite()"
+          (click)="toggleFavorite()"
+        >
+          {{ favorite() ? '★' : '☆' }}
+        </button>
+        @if (item.builtIn) {
+          <button type="button" class="btn btn-ghost btn-sm" (click)="duplicateAndEdit()">
+            {{ i18n.t('library.duplicate') }}
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" (click)="hideText()">
+            {{ i18n.t('library.hide') }}
+          </button>
+        } @else {
+          <button type="button" class="btn btn-ghost btn-sm" (click)="editText()">
+            {{ i18n.t('library.edit') }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-danger btn-sm"
+            [disabled]="busy()"
+            (click)="deleteText()"
+          >
+            {{ i18n.t('common.delete') }}
+          </button>
+        }
+      </div>
+    </header>
+
+    <section class="detail-body stack">
+      @if (item.segments.some((s) => !!s.es)) {
+        <div class="notice notice-info">
+          {{ i18n.t('library.readTranslationFirst') }}
+        </div>
+      }
+      @for (segment of item.segments; track segment.index) {
+        <article class="card paragraph-card">
+          <div class="row-between paragraph-head">
+            <span class="eyebrow">{{ i18n.t('library.paragraph') }} {{ segment.index + 1 }}</span>
+            <button
+              type="button"
+              class="btn btn-soft btn-sm"
+              (click)="practiceSegment(item, segment.index)"
+            >
+              {{ i18n.t('library.practiceParagraph') }} {{ segment.index + 1 }}
+            </button>
+          </div>
+          <p class="paragraph-en">{{ segment.en }}</p>
+          @if (showTranslation() && segment.es) {
+            <div class="paragraph-translation">
+              <div class="eyebrow">{{ i18n.t('library.translationTitle') }}</div>
+              <p>{{ segment.es }}</p>
+            </div>
+          }
+        </article>
+      }
+
+      @if (item.glossary.length > 0) {
+        <section class="card">
+          <h2 class="card-title">{{ i18n.t('library.glossaryTitle') }}</h2>
+          <dl class="detail-glossary">
+            @for (term of item.glossary; track term.term) {
+              <div>
+                <dt>
+                  {{ term.term }} <span class="muted">→ {{ term.translation }}</span>
+                </dt>
+                @if (term.definition) {
+                  <dd>{{ term.definition }}</dd>
+                }
+              </div>
+            }
+          </dl>
+        </section>
+      }
+
+      <section class="card license-card small muted">
+        <strong>{{ i18n.t('library.source') }}:</strong> {{ sourceLine(item) }}
+        @if (item.source.url) {
+          <span> · {{ item.source.url }}</span>
+        }
+      </section>
+    </section>
+  } @else {
+    <div class="empty-state">
+      <strong>{{ i18n.t('library.notFound') }}</strong>
+      <a class="btn btn-primary btn-sm" routerLink="/biblioteca">{{
+        i18n.t('library.backToLibrary')
+      }}</a>
+    </div>
+  }
+</div>

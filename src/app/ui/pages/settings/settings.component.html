@@ -1,0 +1,406 @@
+<div class="page settings-page">
+  <div class="page-header">
+    <div>
+      <div class="eyebrow">{{ i18n.t('nav.settings') }}</div>
+      <h1>{{ i18n.t('settings.title') }}</h1>
+      <p>{{ i18n.t('settings.subtitle') }}</p>
+    </div>
+    <span class="badge badge-primary">v{{ appVersion }}</span>
+  </div>
+
+  <div class="settings-grid">
+    <section class="card settings-card">
+      <h2 class="card-title">{{ i18n.t('settings.appearance') }}</h2>
+      <div class="form-grid" style="margin-top: 0.75rem">
+        <div class="field">
+          <label class="label" for="set-theme">{{ i18n.t('settings.theme') }}</label>
+          <select
+            id="set-theme"
+            class="select"
+            [value]="prefs().theme"
+            (change)="updateTheme($event)"
+          >
+            <option value="system">{{ i18n.t('settings.themeSystem') }}</option>
+            <option value="light">{{ i18n.t('settings.themeLight') }}</option>
+            <option value="dark">{{ i18n.t('settings.themeDark') }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="set-palette">{{ i18n.t('settings.palette') }}</label>
+          <select
+            id="set-palette"
+            class="select"
+            [value]="prefs().palette"
+            (change)="updatePalette($event)"
+          >
+            <option value="default">{{ i18n.t('settings.paletteDefault') }}</option>
+            <option value="deuteranopia">{{ i18n.t('settings.paletteDeuteranopia') }}</option>
+            <option value="protanopia">{{ i18n.t('settings.paletteProtanopia') }}</option>
+            <option value="tritanopia">{{ i18n.t('settings.paletteTritanopia') }}</option>
+          </select>
+          <span class="hint">{{ i18n.t('settings.paletteHint') }}</span>
+        </div>
+        <div class="field">
+          <label class="label" for="set-font-family">{{ i18n.t('settings.fontFamily') }}</label>
+          <select
+            id="set-font-family"
+            class="select"
+            [value]="prefs().fontFamily"
+            (change)="updateFontFamily($event)"
+          >
+            <option value="mono">{{ i18n.t('settings.fontMono') }}</option>
+            <option value="system">{{ i18n.t('settings.fontSystem') }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="set-font-size">{{ i18n.t('settings.fontSize') }}</label>
+          <select
+            id="set-font-size"
+            class="select"
+            [value]="prefs().fontSizeScale.toString()"
+            (change)="updateFontSize($event)"
+          >
+            <option value="0.9">90 %</option>
+            <option value="1">100 %</option>
+            <option value="1.1">110 %</option>
+            <option value="1.2">120 %</option>
+            <option value="1.35">135 %</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="set-language">{{ i18n.t('settings.language') }}</label>
+          <select
+            id="set-language"
+            class="select"
+            [value]="prefs().uiLang"
+            (change)="updateLanguage($event)"
+          >
+            <option value="es">{{ i18n.t('settings.spanish') }}</option>
+            <option value="en">{{ i18n.t('settings.english') }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="toggle-row">
+        <div>
+          <div class="label">{{ i18n.t('settings.reduceMotion') }}</div>
+          <div class="hint">{{ i18n.t('settings.reduceMotionDesc') }}</div>
+        </div>
+        <label class="switch">
+          <input
+            type="checkbox"
+            [checked]="prefs().reduceMotion"
+            (change)="updateReduceMotion($event)"
+            [attr.aria-label]="i18n.t('settings.reduceMotion')"
+          />
+          <span class="switch-track"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card settings-card">
+      <h2 class="card-title">{{ i18n.t('settings.practiceSection') }}</h2>
+      <div class="form-grid" style="margin-top: 0.75rem">
+        <div class="field">
+          <label class="label" for="set-hands">{{ i18n.t('settings.handsMode') }}</label>
+          <select
+            id="set-hands"
+            class="select"
+            [value]="prefs().handsMode"
+            (change)="updateHandsMode($event)"
+          >
+            <option value="always">{{ i18n.t('onboarding.handsAlways') }}</option>
+            <option value="error">{{ i18n.t('onboarding.handsError') }}</option>
+            <option value="hidden">{{ i18n.t('onboarding.handsHidden') }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="set-translation">{{
+            i18n.t('settings.translationPolicy')
+          }}</label>
+          <select
+            id="set-translation"
+            class="select"
+            [value]="prefs().translationPolicy"
+            (change)="updateTranslationPolicy($event)"
+          >
+            <option value="pause">{{ i18n.t('settings.policyPause') }}</option>
+            <option value="side">{{ i18n.t('settings.policySide') }}</option>
+            <option value="hidden">{{ i18n.t('settings.policyHidden') }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="toggle-row">
+        <div class="label">{{ i18n.t('settings.showFingerHints') }}</div>
+        <label class="switch">
+          <input
+            type="checkbox"
+            [checked]="prefs().showFingerHints"
+            (change)="updateShowFingerHints($event)"
+            [attr.aria-label]="i18n.t('settings.showFingerHints')"
+          />
+          <span class="switch-track"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="label">{{ i18n.t('settings.announceFingerHints') }}</div>
+          <div class="hint">{{ i18n.t('settings.announceFingerHintsDesc') }}</div>
+        </div>
+        <label class="switch">
+          <input
+            type="checkbox"
+            [checked]="prefs().announceFingerHints"
+            (change)="updateAnnounceFingerHints($event)"
+            [attr.aria-label]="i18n.t('settings.announceFingerHints')"
+          />
+          <span class="switch-track"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="label">{{ i18n.t('settings.altCodeHints') }}</div>
+          <div class="hint">{{ i18n.t('settings.altCodeHintsDesc') }}</div>
+        </div>
+        <label class="switch">
+          <input
+            type="checkbox"
+            [checked]="prefs().altCodeHints"
+            (change)="updateAltCodeHints($event)"
+            [attr.aria-label]="i18n.t('settings.altCodeHints')"
+          />
+          <span class="switch-track"></span>
+        </label>
+      </div>
+      <div class="divider"></div>
+      <div class="baseline-box">
+        <div>
+          <div class="label">{{ i18n.t('settings.baselineTyping') }}</div>
+          <div class="hint">{{ i18n.t('settings.baselineTypingDesc') }}</div>
+          @if (progress.progress().baseline.typing; as tb) {
+            <div class="small" style="margin-top: 0.25rem">
+              {{ round(tb.wpm) }} {{ i18n.t('common.wpm') }} · {{ round(tb.accuracy) }} %
+            </div>
+          }
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" (click)="startRecalibration()">
+          {{ i18n.t('settings.recalibrateTyping') }}
+        </button>
+      </div>
+      <div class="baseline-box" style="margin-top: 0.65rem">
+        <div>
+          <div class="label">{{ i18n.t('settings.baselineTechnical') }}</div>
+          <div class="hint">{{ i18n.t('settings.baselineTechnicalDesc') }}</div>
+          @if (progress.progress().baseline.technical; as bt) {
+            <div class="small" style="margin-top: 0.25rem">
+              {{ round(bt.wpmNet) }} {{ i18n.t('common.wpm') }} · {{ round(bt.accuracy) }} %
+            </div>
+          }
+        </div>
+        @if (progress.progress().baseline.technical) {
+          <button type="button" class="btn btn-ghost btn-sm" (click)="resetTechnicalBaseline()">
+            {{ i18n.t('settings.resetTechnicalBaseline') }}
+          </button>
+        }
+      </div>
+    </section>
+
+    <section class="card settings-card">
+      <h2 class="card-title">{{ i18n.t('settings.sound') }}</h2>
+      <div class="toggle-row" style="margin-top: 0.5rem">
+        <div class="label">{{ i18n.t('settings.muted') }}</div>
+        <label class="switch">
+          <input
+            type="checkbox"
+            [checked]="prefs().sound.muted"
+            (change)="updateMuted($event)"
+            [attr.aria-label]="i18n.t('settings.muted')"
+          />
+          <span class="switch-track"></span>
+        </label>
+      </div>
+      <div class="field" style="margin-top: 0.65rem">
+        <label class="label" for="set-volume"
+          >{{ i18n.t('settings.volume') }} — {{ volumePercent() }} %</label
+        >
+        <input
+          id="set-volume"
+          type="range"
+          min="0"
+          max="100"
+          step="5"
+          [value]="volumePercent()"
+          (input)="updateVolume($event)"
+          [disabled]="prefs().sound.muted"
+        />
+      </div>
+      <div class="sound-events">
+        @for (event of soundEvents; track event.key) {
+          <div class="toggle-row">
+            <span class="label">{{ soundEventLabel(event.key) }}</span>
+            <div class="row">
+              <button
+                type="button"
+                class="btn btn-ghost btn-sm"
+                (click)="previewSound(event.key)"
+                [disabled]="prefs().sound.muted"
+              >
+                {{ i18n.t('settings.preview') }}
+              </button>
+              <label class="switch">
+                <input
+                  type="checkbox"
+                  [checked]="prefs().sound.events[event.key]"
+                  (change)="updateSoundEvent(event.key, $event)"
+                  [attr.aria-label]="soundEventLabel(event.key)"
+                />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+          </div>
+        }
+      </div>
+      <div class="field" style="margin-top: 0.75rem">
+        <span class="label">{{ i18n.t('settings.pack') }}</span>
+        <div class="row-between pack-row">
+          <span class="badge badge-primary">{{ i18n.t('settings.synthPack') }}</span>
+          <button
+            type="button"
+            class="btn btn-soft btn-sm"
+            (click)="previewSound('complete')"
+            [disabled]="prefs().sound.muted"
+          >
+            {{ i18n.t('settings.preview') }}
+          </button>
+        </div>
+        <span class="hint">{{ i18n.t('settings.packHint') }}</span>
+      </div>
+    </section>
+
+    <section class="card settings-card data-card">
+      <h2 class="card-title">{{ i18n.t('settings.data') }}</h2>
+      <div class="storage-box">
+        <div class="row-between">
+          <span class="label">{{ i18n.t('settings.storageMode') }}</span>
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm"
+            (click)="refreshStorageEstimate()"
+            [disabled]="storageLoading()"
+          >
+            ↻
+          </button>
+        </div>
+        <p class="small" [class.text-warning]="progress.storageMode() === 'ephemeral'">
+          {{ storageModeLabel() }}
+        </p>
+        <p class="small muted">{{ storageEstimateLabel() }}</p>
+      </div>
+
+      <div class="divider"></div>
+      <h3 class="subsection-title">{{ i18n.t('settings.exportJson') }}</h3>
+      <p class="hint">{{ i18n.t('settings.exportJsonDesc') }}</p>
+      @if (exportReminder()) {
+        <div class="notice notice-warning" style="margin-top: 0.5rem">
+          {{ i18n.t('settings.exportReminder') }}
+        </div>
+      }
+      <div class="toggle-row">
+        <span class="label">{{ i18n.t('settings.exportComplete') }}</span>
+        <label class="switch">
+          <input
+            type="checkbox"
+            [checked]="includeRaw()"
+            (change)="toggleIncludeRaw($event)"
+            [attr.aria-label]="i18n.t('settings.exportComplete')"
+          />
+          <span class="switch-track"></span>
+        </label>
+      </div>
+      <div class="row-between" style="margin-top: 0.5rem">
+        <span class="small muted">{{ lastExportLabel() }}</span>
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          [disabled]="exporting()"
+          (click)="exportBackup()"
+        >
+          {{ i18n.t('settings.exportJson') }}
+        </button>
+      </div>
+
+      <div class="divider"></div>
+      <h3 class="subsection-title">{{ i18n.t('settings.importJson') }}</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label class="label" for="import-mode">{{ i18n.t('settings.importMode') }}</label>
+          <select
+            id="import-mode"
+            class="select"
+            [value]="importMode()"
+            (change)="updateImportMode($event)"
+          >
+            <option value="merge">{{ i18n.t('settings.modeMerge') }}</option>
+            <option value="replace">{{ i18n.t('settings.modeReplace') }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="import-file">{{ i18n.t('settings.importFile') }}</label>
+          <input
+            #importFileInput
+            id="import-file"
+            type="file"
+            accept=".json,application/json"
+            (change)="onImportFile($event)"
+          />
+          @if (importFileName()) {
+            <span class="hint">{{ importFileName() }}</span>
+          }
+        </div>
+      </div>
+      <div class="row" style="margin-top: 0.6rem">
+        <button
+          type="button"
+          class="btn btn-outline btn-sm"
+          [disabled]="importing() || !importFile()"
+          (click)="importBackup()"
+        >
+          {{ i18n.t('settings.importJson') }}
+        </button>
+      </div>
+
+      <div class="divider"></div>
+      <h3 class="subsection-title text-danger">{{ i18n.t('settings.resetProgress') }}</h3>
+      <p class="hint">{{ i18n.t('settings.resetWarning') }}</p>
+      <div class="row reset-row">
+        <input
+          class="input"
+          type="text"
+          [placeholder]="i18n.t('settings.resetConfirmPrompt')"
+          [value]="resetConfirmText()"
+          (input)="setResetConfirmText($event)"
+          [attr.aria-label]="i18n.t('settings.resetConfirmPrompt')"
+        />
+        <button
+          type="button"
+          class="btn btn-danger btn-sm"
+          [disabled]="!canReset() || resetting()"
+          (click)="resetProgress()"
+        >
+          {{ i18n.t('settings.resetConfirm') }}
+        </button>
+      </div>
+    </section>
+
+    <section class="card settings-card about-card">
+      <h2 class="card-title">{{ i18n.t('settings.about') }}</h2>
+      <p class="muted small" style="margin-top: 0.5rem">{{ i18n.t('settings.aboutText') }}</p>
+      <div class="divider"></div>
+      <p class="small muted">{{ i18n.t('settings.license') }}</p>
+      <p class="small muted">
+        {{ i18n.t('settings.offlineReady') }} {{ i18n.t('settings.installable') }}
+      </p>
+    </section>
+  </div>
+</div>

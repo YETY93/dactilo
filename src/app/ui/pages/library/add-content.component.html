@@ -1,0 +1,306 @@
+<div class="page page-narrow add-page">
+  <a class="btn btn-ghost btn-sm back-link" routerLink="/biblioteca"
+    >← {{ i18n.t('library.backToLibrary') }}</a
+  >
+
+  <div class="page-header">
+    <div>
+      <div class="eyebrow">{{ i18n.t('nav.addText') }}</div>
+      <h1>{{ isEditing() ? i18n.t('add.editTitle') : i18n.t('add.title') }}</h1>
+      <p>{{ i18n.t('add.subtitle') }}</p>
+    </div>
+  </div>
+
+  @if (!isEditing()) {
+    <div class="chip-row mode-tabs" role="group" aria-label="Método de alta">
+      <button
+        type="button"
+        class="chip chip-button"
+        [class.active]="mode() === 'form'"
+        (click)="setMode('form')"
+      >
+        {{ i18n.t('add.modeForm') }}
+      </button>
+      <button
+        type="button"
+        class="chip chip-button"
+        [class.active]="mode() === 'paste'"
+        (click)="setMode('paste')"
+      >
+        {{ i18n.t('add.modePaste') }}
+      </button>
+      <button
+        type="button"
+        class="chip chip-button"
+        [class.active]="mode() === 'json'"
+        (click)="setMode('json')"
+      >
+        {{ i18n.t('add.modeJson') }}
+      </button>
+    </div>
+  }
+
+  @switch (mode()) {
+    @case ('form') {
+      <form class="card stack add-form" (submit)="$event.preventDefault(); saveForm()">
+        <div class="form-grid">
+          <div class="field field-full">
+            <label class="label" for="add-title">{{ i18n.t('add.fieldTitle') }}</label>
+            <input
+              id="add-title"
+              class="input"
+              type="text"
+              required
+              [value]="title()"
+              (input)="title.set(inputValue($event))"
+            />
+          </div>
+          <div class="field">
+            <label class="label" for="add-title-es">{{ i18n.t('add.fieldTitleEs') }}</label>
+            <input
+              id="add-title-es"
+              class="input"
+              type="text"
+              [value]="titleEs()"
+              (input)="titleEs.set(inputValue($event))"
+            />
+          </div>
+          <div class="field">
+            <label class="label" for="add-language">{{ i18n.t('add.fieldLanguage') }}</label>
+            <select
+              id="add-language"
+              class="select"
+              [value]="language()"
+              (change)="onLanguageChange($event)"
+            >
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="add-level">{{ i18n.t('add.fieldLevel') }}</label>
+            <select
+              id="add-level"
+              class="select"
+              [value]="level()"
+              (change)="onLevelChange($event)"
+            >
+              <option value="beginner">{{ i18n.t('common.beginner') }}</option>
+              <option value="intermediate">{{ i18n.t('common.intermediate') }}</option>
+              <option value="advanced">{{ i18n.t('common.advanced') }}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="add-topic">{{ i18n.t('add.fieldTopic') }}</label>
+            <select
+              id="add-topic"
+              class="select"
+              [value]="topic()"
+              (change)="onTopicChange($event)"
+            >
+              <option value="architecture">{{ i18n.t('add.topicArchitecture') }}</option>
+              <option value="story">{{ i18n.t('add.topicStory') }}</option>
+              <option value="general">{{ i18n.t('add.topicGeneral') }}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="add-difficulty">{{ i18n.t('add.fieldDifficulty') }}</label>
+            <select
+              id="add-difficulty"
+              class="select"
+              [value]="difficulty().toString()"
+              (change)="onDifficultyChange($event)"
+            >
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="add-tags">{{ i18n.t('add.fieldTags') }}</label>
+            <input
+              id="add-tags"
+              class="input"
+              type="text"
+              [value]="tags()"
+              (input)="tags.set(inputValue($event))"
+            />
+          </div>
+          <div class="field">
+            <label class="label" for="add-source">{{ i18n.t('add.fieldSource') }}</label>
+            <input
+              id="add-source"
+              class="input"
+              type="text"
+              [value]="sourceName()"
+              (input)="sourceName.set(inputValue($event))"
+            />
+          </div>
+          <div class="field">
+            <label class="label" for="add-license">{{ i18n.t('add.fieldLicense') }}</label>
+            <input
+              id="add-license"
+              class="input"
+              type="text"
+              [value]="license()"
+              (input)="license.set(inputValue($event))"
+            />
+          </div>
+          <div class="field field-full">
+            <label class="label" for="add-body">{{ i18n.t('add.fieldBody') }}</label>
+            <textarea
+              id="add-body"
+              class="textarea"
+              rows="8"
+              [value]="body()"
+              (input)="body.set(inputValue($event))"
+            ></textarea>
+            <span class="hint">{{ i18n.t('add.fieldBodyHint') }}</span>
+            <span class="hint"
+              >{{ i18n.t('add.paragraphCount', { n: bodyParagraphs().length }) }} ·
+              {{ i18n.t('add.charCount', { n: body().length }) }}</span
+            >
+          </div>
+          <div class="field field-full">
+            <label class="label" for="add-translation">{{ i18n.t('add.fieldTranslation') }}</label>
+            <textarea
+              id="add-translation"
+              class="textarea"
+              rows="8"
+              [value]="translation()"
+              (input)="translation.set(inputValue($event))"
+            ></textarea>
+            <span class="hint">{{ i18n.t('add.fieldTranslationHint') }}</span>
+            @if (translationMismatch()) {
+              <span class="hint text-warning">{{
+                i18n.t('add.translationMismatch', {
+                  t: translationParagraphs().length,
+                  b: bodyParagraphs().length,
+                })
+              }}</span>
+            }
+          </div>
+          <div class="field field-full">
+            <label class="label" for="add-glossary">{{ i18n.t('add.fieldGlossary') }}</label>
+            <textarea
+              id="add-glossary"
+              class="textarea"
+              rows="4"
+              [value]="glossaryText()"
+              (input)="glossaryText.set(inputValue($event))"
+            ></textarea>
+            <span class="hint">{{ i18n.t('add.fieldGlossaryHint') }}</span>
+          </div>
+        </div>
+        @if (formError()) {
+          <div class="notice notice-error" role="alert">{{ formError() }}</div>
+        }
+        <div class="row">
+          <button type="submit" class="btn btn-primary" [disabled]="saving()">
+            {{ saving() ? i18n.t('common.saving') : i18n.t('add.saveText') }}
+          </button>
+          <a class="btn btn-ghost" routerLink="/biblioteca">{{ i18n.t('common.cancel') }}</a>
+        </div>
+      </form>
+    }
+
+    @case ('paste') {
+      <div class="card stack">
+        <div class="field">
+          <label class="label" for="paste-title">{{ i18n.t('add.fieldTitle') }}</label>
+          <input
+            id="paste-title"
+            class="input"
+            type="text"
+            [placeholder]="i18n.t('add.pasteTitlePlaceholder')"
+            [value]="pasteTitle()"
+            (input)="pasteTitle.set(inputValue($event))"
+          />
+        </div>
+        <div class="field">
+          <label class="label" for="paste-body">{{ i18n.t('add.fieldBody') }}</label>
+          <textarea
+            id="paste-body"
+            class="textarea"
+            rows="12"
+            [value]="pasteBody()"
+            (input)="pasteBody.set(inputValue($event))"
+          ></textarea>
+          <span class="hint">{{ i18n.t('add.pasteBodyHint') }}</span>
+        </div>
+        @if (pasteError()) {
+          <div class="notice notice-error" role="alert">{{ pasteError() }}</div>
+        }
+        <div class="row">
+          <button type="button" class="btn btn-primary" [disabled]="saving()" (click)="savePaste()">
+            {{ i18n.t('add.pasteSave') }}
+          </button>
+          <a class="btn btn-ghost" routerLink="/biblioteca">{{ i18n.t('common.cancel') }}</a>
+        </div>
+      </div>
+    }
+
+    @case ('json') {
+      <div class="card stack">
+        <p class="muted small">{{ i18n.t('add.jsonHint') }}</p>
+        <div class="field">
+          <label class="label" for="json-file">{{ i18n.t('add.chooseFile') }}</label>
+          <input
+            id="json-file"
+            type="file"
+            accept=".json,application/json"
+            (change)="onJsonFile($event)"
+          />
+        </div>
+        <div class="field">
+          <label class="label" for="json-text">JSON</label>
+          <textarea
+            id="json-text"
+            class="textarea mono"
+            rows="12"
+            [placeholder]="i18n.t('add.pasteJson')"
+            [value]="jsonText()"
+            (input)="jsonText.set(inputValue($event)); parsedImports.set(null)"
+          ></textarea>
+        </div>
+        @if (jsonError()) {
+          <div class="notice notice-error" role="alert">{{ jsonError() }}</div>
+        }
+        @if (parsedImports(); as parsed) {
+          <div class="notice notice-success">
+            {{ i18n.t('add.importSummary', { n: parsed.length }) }}
+          </div>
+          <ul class="list-reset stack-sm">
+            @for (item of parsed; track item.id) {
+              <li class="row-between parsed-item">
+                <span
+                  ><strong>{{ item.title }}</strong>
+                  <span class="muted small"
+                    >· {{ item.topic }} · {{ item.segments.length }}
+                    {{ i18n.t('library.paragraphs').toLowerCase() }}</span
+                  ></span
+                >
+              </li>
+            }
+          </ul>
+        }
+        <div class="row">
+          <button type="button" class="btn btn-outline" (click)="parseImport()">
+            {{ i18n.t('add.preview') }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            [disabled]="importing() || !parsedImports()"
+            (click)="importJson()"
+          >
+            {{ i18n.t('add.import') }}
+          </button>
+          <a class="btn btn-ghost" routerLink="/biblioteca">{{ i18n.t('common.cancel') }}</a>
+        </div>
+      </div>
+    }
+  }
+</div>

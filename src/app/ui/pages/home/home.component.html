@@ -1,0 +1,208 @@
+<div class="page home-page">
+  <div class="page-header">
+    <div>
+      <div class="eyebrow">{{ i18n.t('home.eyebrow') }}</div>
+      <h1>{{ i18n.t('home.greeting') }}</h1>
+      <p>{{ i18n.t('home.subtitle') }}</p>
+    </div>
+    <a class="btn btn-outline btn-sm" routerLink="/progreso">{{ i18n.t('home.viewAll') }}</a>
+  </div>
+
+  @if (content.loadError()) {
+    <div class="notice notice-error" style="margin-bottom: 1rem">{{ content.loadError() }}</div>
+  }
+
+  <section class="quick-grid" aria-label="Inicio rápido">
+    <button type="button" class="quick-card primary-card" (click)="startNextLesson()">
+      <span class="quick-kicker">{{ i18n.t('home.quickStart') }}</span>
+      <strong>{{ i18n.t('home.continueLesson') }}</strong>
+      <span class="quick-desc">{{
+        nextLesson() ? lessonTitle(nextLesson()) : i18n.t('home.continueLessonDesc')
+      }}</span>
+      <span class="quick-cta" aria-hidden="true">→</span>
+    </button>
+
+    <button
+      type="button"
+      class="quick-card"
+      (click)="startTechnical()"
+      [disabled]="!featuredText()"
+    >
+      <span class="quick-kicker">EN · ES</span>
+      <strong>{{ i18n.t('home.technicalText') }}</strong>
+      <span class="quick-desc">{{
+        featuredText()?.title ?? i18n.t('home.technicalTextDesc')
+      }}</span>
+      <span class="quick-cta" aria-hidden="true">→</span>
+    </button>
+
+    <button type="button" class="quick-card" (click)="startAdaptive()">
+      <span class="quick-kicker">SRS</span>
+      <strong>{{ i18n.t('home.adaptiveDrill') }}</strong>
+      <span class="quick-desc">{{ i18n.t('home.adaptiveDrillDesc') }}</span>
+      <span class="quick-cta" aria-hidden="true">→</span>
+    </button>
+
+    <button type="button" class="quick-card" (click)="startTest()">
+      <span class="quick-kicker">60 s</span>
+      <strong>{{ i18n.t('home.timedTest') }}</strong>
+      <span class="quick-desc">{{ i18n.t('home.timedTestDesc') }}</span>
+      <span class="quick-cta" aria-hidden="true">→</span>
+    </button>
+
+    <button type="button" class="quick-card" (click)="startSpanish()" [disabled]="!spanishDrill()">
+      <span class="quick-kicker">Alt+164</span>
+      <strong>{{ i18n.t('home.spanishDrill') }}</strong>
+      <span class="quick-desc">{{ spanishDrill()?.title ?? i18n.t('home.spanishDrillDesc') }}</span>
+      <span class="quick-cta" aria-hidden="true">→</span>
+    </button>
+  </section>
+
+  <div class="grid grid-4 summary-grid">
+    <div class="card stat-card">
+      <div class="stat-label">{{ i18n.t('home.streak') }}</div>
+      <div class="stat-value">
+        {{ progress.effectiveStreak() }}
+        <span class="stat-unit">{{ i18n.t('home.streakDays') }}</span>
+      </div>
+      <div class="stat-hint">
+        {{ i18n.t('progress.bestStreak') }}: {{ progress.progress().streak.best }}
+      </div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">{{ i18n.t('home.totalTime') }}</div>
+      <div class="stat-value">
+        {{ totalMinutes() }} <span class="stat-unit">{{ i18n.t('common.minutes') }}</span>
+      </div>
+      <div class="stat-hint">
+        {{ i18n.t('home.sessions') }}: {{ progress.progress().totals.sessions }}
+      </div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">{{ i18n.t('home.avgAccuracy') }}</div>
+      <div class="stat-value">
+        {{ progress.averageAccuracy() !== null ? round(progress.averageAccuracy()!) + ' %' : '—' }}
+      </div>
+      <div class="stat-hint">
+        {{ i18n.t('home.sessions') }}: {{ progress.validSessions().length }}
+      </div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">{{ i18n.t('home.baselineTechnical') }}</div>
+      @if (technicalBaseline(); as b) {
+        <div class="stat-value">
+          {{ round(b.wpmNet) }} <span class="stat-unit">{{ i18n.t('common.wpm') }}</span>
+        </div>
+        <div class="stat-hint">{{ round(b.accuracy) }} % {{ i18n.t('common.accuracy') }}</div>
+      } @else {
+        <div class="stat-value muted" style="font-size: 1rem; font-weight: 600">
+          {{ i18n.t('home.noBaseline') }}
+        </div>
+        <div class="stat-hint">{{ i18n.t('home.baselineTechnicalHint') }}</div>
+      }
+    </div>
+  </div>
+
+  <div class="home-columns">
+    <section class="stack">
+      <div class="section-title">
+        <h2>{{ i18n.t('home.recommendation') }}</h2>
+        @if (!recommendationItems().empty) {
+          <button type="button" class="btn btn-soft btn-sm" (click)="startAdaptive()">
+            {{ i18n.t('home.practiceNow') }}
+          </button>
+        }
+      </div>
+      <div class="card recommendation-card">
+        @if (recommendationItems().empty) {
+          <p class="muted">{{ i18n.t('home.recommendationEmpty') }}</p>
+        } @else {
+          <p class="muted small">{{ i18n.t('home.recommendationDesc') }}</p>
+          @if (recommendationItems().bigrams.length > 0) {
+            <div class="rec-row">
+              <span class="stat-label">{{ i18n.t('home.weakBigrams') }}</span>
+              <div class="chip-row">
+                @for (bigram of recommendationItems().bigrams; track bigram) {
+                  <span class="chip mono">{{ bigram }}</span>
+                }
+              </div>
+            </div>
+          }
+          @if (recommendationItems().words.length > 0) {
+            <div class="rec-row">
+              <span class="stat-label">{{ i18n.t('home.weakWords') }}</span>
+              <div class="chip-row">
+                @for (word of recommendationItems().words; track word) {
+                  <span class="chip mono">{{ word }}</span>
+                }
+              </div>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card baseline-card">
+          <div class="stat-label">{{ i18n.t('home.baselineTyping') }}</div>
+          @if (typingBaseline(); as tb) {
+            <div class="baseline-value">
+              {{ round(tb.wpm) }} {{ i18n.t('common.wpm') }} · {{ round(tb.accuracy) }} %
+            </div>
+            <p class="hint">{{ i18n.t('home.baselineTypingHint') }}</p>
+            <button type="button" class="btn btn-outline btn-sm" (click)="startCalibration()">
+              {{ i18n.t('home.calibrate') }}
+            </button>
+          } @else {
+            <p class="muted small" style="margin-top: 0.35rem">
+              {{ i18n.t('home.noBaseline') }}. {{ i18n.t('home.baselineTypingHint') }}
+            </p>
+            <button
+              type="button"
+              class="btn btn-soft btn-sm"
+              style="margin-top: 0.6rem"
+              (click)="startCalibration()"
+            >
+              {{ i18n.t('home.calibrate') }}
+            </button>
+          }
+        </div>
+        <div class="card foundation-card">
+          <div class="stat-label">{{ i18n.t('home.foundationTitle') }}</div>
+          <p class="muted small" style="margin-top: 0.4rem">{{ i18n.t('home.foundationText') }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack">
+      <div class="section-title">
+        <h2>{{ i18n.t('home.recentSessions') }}</h2>
+      </div>
+      <div class="card recent-card">
+        @if (recentSessions().length === 0) {
+          <p class="muted small">{{ i18n.t('home.noSessions') }}</p>
+        } @else {
+          <ul class="list-reset recent-list">
+            @for (session of recentSessions(); track session.id) {
+              <li class="recent-item">
+                <div class="recent-main">
+                  <strong class="recent-title">{{ session.title }}</strong>
+                  <span class="small muted"
+                    >{{ kindLabel(session.kind) }} · {{ formatDate(session.endedAt) }}</span
+                  >
+                </div>
+                <div class="recent-metrics">
+                  <span class="badge badge-primary"
+                    >{{ sessionWpm(session) }} {{ i18n.t('common.wpm') }}</span
+                  >
+                  <span class="badge" [class.badge-success]="sessionAccuracy(session) >= 95"
+                    >{{ sessionAccuracy(session) }} %</span
+                  >
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </section>
+  </div>
+</div>

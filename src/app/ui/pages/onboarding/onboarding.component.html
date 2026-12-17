@@ -1,0 +1,239 @@
+<div class="onboarding-page">
+  <div class="onboarding-card card">
+    <header class="onboarding-head">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span>
+          <span class="brand-name">{{ i18n.t('common.appName') }}</span>
+          <span class="brand-sub">{{ i18n.t('common.appTagline') }}</span>
+        </span>
+      </div>
+      <ol class="stepper" aria-label="Pasos de configuración">
+        @for (item of steps; track item.titleKey; let i = $index) {
+          <li [class.active]="step() === i" [class.done]="step() > i">
+            <span class="step-dot">{{ i + 1 }}</span>
+            <span class="step-label">{{ i18n.t(item.titleKey) }}</span>
+          </li>
+        }
+      </ol>
+    </header>
+
+    <div class="onboarding-body">
+      @switch (step()) {
+        @case (0) {
+          <div class="stack">
+            <div class="eyebrow">{{ i18n.t('onboarding.stepWelcome') }}</div>
+            <h1>{{ i18n.t('onboarding.welcomeTitle') }}</h1>
+            <p class="lead muted">{{ i18n.t('onboarding.welcomeSubtitle') }}</p>
+
+            <div class="feature-grid">
+              <div class="feature-card">
+                <span class="feature-icon" aria-hidden="true">⌨</span>
+                <p>{{ i18n.t('onboarding.featureKeyboard') }}</p>
+              </div>
+              <div class="feature-card">
+                <span class="feature-icon" aria-hidden="true">A</span>
+                <p>{{ i18n.t('onboarding.featureContent') }}</p>
+              </div>
+              <div class="feature-card">
+                <span class="feature-icon" aria-hidden="true">↗</span>
+                <p>{{ i18n.t('onboarding.featureProgress') }}</p>
+              </div>
+            </div>
+
+            <div class="notice notice-info">
+              <div>
+                <strong>{{ i18n.t('onboarding.privacyTitle') }}</strong>
+                <p>{{ i18n.t('onboarding.privacyText') }}</p>
+              </div>
+            </div>
+          </div>
+        }
+
+        @case (1) {
+          <div class="stack">
+            <div class="eyebrow">{{ i18n.t('onboarding.stepKeyboard') }}</div>
+            <h1>{{ i18n.t('onboarding.keyboardTitle') }}</h1>
+            <p class="lead muted">{{ i18n.t('onboarding.keyboardText') }}</p>
+            <div class="keyboard-preview card card-flat">
+              <app-keyboard-diagram />
+            </div>
+            <div class="layout-card">
+              <div>
+                <div class="label">{{ i18n.t('onboarding.layoutTitle') }}</div>
+                <div class="layout-value">{{ i18n.t('onboarding.layoutValue') }}</div>
+                <p class="hint">{{ i18n.t('onboarding.layoutNote') }}</p>
+              </div>
+              <span class="badge badge-primary">en-US</span>
+            </div>
+            <div class="notice notice-success">
+              <span aria-hidden="true">✓</span>
+              <span>{{ i18n.t('onboarding.keyboardConfirm') }}</span>
+            </div>
+          </div>
+        }
+
+        @case (2) {
+          <div class="stack">
+            <div class="eyebrow">{{ i18n.t('onboarding.stepPrefs') }}</div>
+            <h1>{{ i18n.t('onboarding.prefsTitle') }}</h1>
+            <p class="lead muted">{{ i18n.t('onboarding.prefsSubtitle') }}</p>
+
+            <div class="prefs-grid">
+              <div class="pref-card card card-flat">
+                <div class="row-between">
+                  <div>
+                    <div class="label">{{ i18n.t('onboarding.soundLabel') }}</div>
+                    <p class="hint">{{ i18n.t('onboarding.soundDesc') }}</p>
+                  </div>
+                  <label class="switch">
+                    <input
+                      type="checkbox"
+                      [checked]="soundEnabled()"
+                      (change)="onSoundToggle($event)"
+                      [attr.aria-label]="i18n.t('onboarding.soundLabel')"
+                    />
+                    <span class="switch-track"></span>
+                  </label>
+                </div>
+                <div class="row" style="margin-top: 0.75rem">
+                  <button type="button" class="btn btn-outline btn-sm" (click)="previewSound()">
+                    {{ i18n.t('onboarding.soundPreview') }}
+                  </button>
+                </div>
+              </div>
+
+              <div class="pref-card card card-flat">
+                <div class="label">{{ i18n.t('onboarding.themeLabel') }}</div>
+                <div class="chip-row" style="margin-top: 0.55rem">
+                  <button
+                    type="button"
+                    class="chip chip-button"
+                    [class.active]="prefs().theme === 'system'"
+                    (click)="setTheme('system')"
+                  >
+                    {{ i18n.t('settings.themeSystem') }}
+                  </button>
+                  <button
+                    type="button"
+                    class="chip chip-button"
+                    [class.active]="prefs().theme === 'light'"
+                    (click)="setTheme('light')"
+                  >
+                    {{ i18n.t('settings.themeLight') }}
+                  </button>
+                  <button
+                    type="button"
+                    class="chip chip-button"
+                    [class.active]="prefs().theme === 'dark'"
+                    (click)="setTheme('dark')"
+                  >
+                    {{ i18n.t('settings.themeDark') }}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pref-card card card-flat">
+              <div class="label">{{ i18n.t('onboarding.handsLabel') }}</div>
+              <div class="chip-row" style="margin-top: 0.55rem">
+                <button
+                  type="button"
+                  class="chip chip-button"
+                  [class.active]="prefs().handsMode === 'always'"
+                  (click)="setHandsMode('always')"
+                >
+                  {{ i18n.t('onboarding.handsAlways') }}
+                </button>
+                <button
+                  type="button"
+                  class="chip chip-button"
+                  [class.active]="prefs().handsMode === 'error'"
+                  (click)="setHandsMode('error')"
+                >
+                  {{ i18n.t('onboarding.handsError') }}
+                </button>
+                <button
+                  type="button"
+                  class="chip chip-button"
+                  [class.active]="prefs().handsMode === 'hidden'"
+                  (click)="setHandsMode('hidden')"
+                >
+                  {{ i18n.t('onboarding.handsHidden') }}
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+
+        @case (3) {
+          <div class="stack">
+            <div class="eyebrow">{{ i18n.t('onboarding.stepCalibrate') }}</div>
+            <h1>{{ i18n.t('onboarding.calibrationTitle') }}</h1>
+            <p class="lead muted">{{ i18n.t('onboarding.calibrationText') }}</p>
+            <div class="calibration-box">
+              <div class="calibration-badge" aria-hidden="true">⏱</div>
+              <div>
+                <strong>20 s · ASDF JKL;</strong>
+                <p class="hint">{{ i18n.t('home.baselineTypingHint') }}</p>
+              </div>
+            </div>
+            @if (baseline(); as b) {
+              <div class="notice notice-info">
+                {{ i18n.t('home.baselineTyping') }}: {{ b.wpm }} {{ i18n.t('common.wpm') }} ·
+                {{ b.accuracy }} %
+              </div>
+            }
+          </div>
+        }
+      }
+    </div>
+
+    <footer class="onboarding-actions">
+      @if (step() > 0) {
+        <button type="button" class="btn btn-ghost" (click)="back()">
+          {{ i18n.t('onboarding.back') }}
+        </button>
+      } @else {
+        <span></span>
+      }
+      <div class="row">
+        @switch (step()) {
+          @case (0) {
+            <button type="button" class="btn btn-primary btn-lg" (click)="next()">
+              {{ i18n.t('onboarding.getStarted') }}
+            </button>
+          }
+          @case (1) {
+            <button type="button" class="btn btn-primary btn-lg" (click)="next()">
+              {{ i18n.t('onboarding.next') }}
+            </button>
+          }
+          @case (2) {
+            <button type="button" class="btn btn-primary btn-lg" (click)="next()">
+              {{ i18n.t('onboarding.next') }}
+            </button>
+          }
+          @case (3) {
+            <button
+              type="button"
+              class="btn btn-outline"
+              [disabled]="finishing()"
+              (click)="finish(false)"
+            >
+              {{ i18n.t('onboarding.skipCalibration') }}
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary btn-lg"
+              [disabled]="finishing()"
+              (click)="finish(true)"
+            >
+              {{ i18n.t('onboarding.calibrateNow') }}
+            </button>
+          }
+        }
+      </div>
+    </footer>
+  </div>
+</div>
