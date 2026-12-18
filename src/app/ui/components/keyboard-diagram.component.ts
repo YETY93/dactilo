@@ -2,7 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import type { FingerId, LayoutKey, LayoutProfile } from '../../domain/model/contracts';
 import { ANSI_US_96_LAYOUT, FINGERS } from '../../domain/keyboard/layout-data';
 import { I18nService } from '../../infrastructure/i18n/i18n.service';
-import { buildFingerPoses, buildPalmPoses, type FingerPose } from './keyboard-hands';
+import {
+  buildFingerPoses,
+  buildPalmPoses,
+  type FingerPose,
+  type HandPoseOptions,
+} from './keyboard-hands';
+import { activeFingerGuideTokens, buildFingerGuideItems } from './keyboard-finger-guide';
 
 export type HeatmapMode = 'none' | 'volume' | 'error';
 
@@ -37,20 +43,27 @@ export class KeyboardDiagramComponent {
   readonly heatmap = input<Record<string, { attempts: number; errors: number }> | null>(null);
   readonly heatmapMode = input<HeatmapMode>('none');
   readonly showHands = input(false);
+  readonly showFingerGuide = input(true);
   readonly activeFingerIds = input<readonly FingerId[]>([]);
 
+  private readonly poseOptions = computed<HandPoseOptions>(() => ({
+    layout: this.layout(),
+    activeFingerIds: this.activeFingerIds(),
+    nextKeyCode: this.nextKeyCode(),
+    pressedKeyCode: this.pressedKeyCode(),
+    altHintKeys: this.altHintKeys(),
+  }));
+
   readonly handPoses = computed(() =>
-    this.showHands()
-      ? buildFingerPoses({
-          layout: this.layout(),
-          activeFingerIds: this.activeFingerIds(),
-          nextKeyCode: this.nextKeyCode(),
-          pressedKeyCode: this.pressedKeyCode(),
-          altHintKeys: this.altHintKeys(),
-        })
-      : [],
+    this.showHands() ? buildFingerPoses(this.poseOptions()) : [],
   );
+  readonly fingerTokens = computed(() => {
+    if (!this.showFingerGuide() || this.showHands()) return [];
+    return activeFingerGuideTokens(buildFingerGuideItems(this.poseOptions()));
+  });
   readonly palmPoses = computed(() => buildPalmPoses(this.handPoses()));
+  readonly restingHandPoses = computed(() => this.handPoses().filter((pose) => !pose.active));
+  readonly activeHandPoses = computed(() => this.handPoses().filter((pose) => pose.active));
 
   readonly maxVolume = computed(() => {
     const map = this.heatmap();
@@ -129,6 +142,7 @@ export class KeyboardDiagramComponent {
       'is-transposition': this.isTransposition(code),
       'is-alt': this.isAltHint(code),
       'is-finger': !!key.fingerColorVar,
+      'is-home': !!key.isHomeKey,
     };
   }
 

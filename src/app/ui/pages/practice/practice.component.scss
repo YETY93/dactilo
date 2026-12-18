@@ -149,6 +149,16 @@
   gap: 1rem;
   flex-wrap: wrap;
 }
+.guide-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.hands-toggle {
+  font-weight: 600;
+}
 .next-key-chip {
   display: flex;
   align-items: center;
@@ -169,6 +179,10 @@
 .alt-hint {
   grid-column: 1 / -1;
   font-size: 0.84rem;
+}
+.practice-guide app-finger-rail {
+  grid-column: 1 / -1;
+  min-width: 0;
 }
 .practice-guide app-keyboard-diagram {
   grid-column: 1;

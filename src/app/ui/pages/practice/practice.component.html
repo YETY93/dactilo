@@ -359,11 +359,30 @@
               <p class="sr-only" aria-live="polite">{{ fingerInstruction() }}</p>
             }
           </div>
-          <div class="next-key-chip">
-            <span class="stat-label">{{ i18n.t('practice.keyNext') }}</span>
-            <kbd>{{ displayKey() || '—' }}</kbd>
+          <div class="guide-tools">
+            <button
+              type="button"
+              class="btn btn-outline btn-sm hands-toggle"
+              [class.btn-soft]="showHands()"
+              [attr.aria-pressed]="showHands()"
+              [attr.title]="i18n.t('practice.handsToggleHint')"
+              (click)="toggleHands()"
+            >
+              {{ showHands() ? i18n.t('practice.handsHide') : i18n.t('practice.handsShow') }}
+            </button>
+            <div class="next-key-chip">
+              <span class="stat-label">{{ i18n.t('practice.keyNext') }}</span>
+              <kbd>{{ displayKey() || '—' }}</kbd>
+            </div>
           </div>
         </div>
+
+        <app-finger-rail
+          [nextKeyCode]="session.nextKeyCode()"
+          [pressedKeyCode]="session.pressedKeyCode()"
+          [activeFingerIds]="session.nextFingerIds()"
+          [altHintKeys]="altHintKeys()"
+        />
 
         @if (altHint(); as hint) {
           <div class="notice notice-info alt-hint" role="note">

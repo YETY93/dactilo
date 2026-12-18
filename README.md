@@ -16,7 +16,7 @@ Entrenador personal de mecanografía **local-first** para teclado físico **ANSI
 **MVP completo (F0–F2C)** implementado y verificado:
 
 - **Teclado visual ANSI US 96 %** (101 teclas, numpad, flechas, navegación y fila de función) con tecla siguiente, pulsada, errónea, transposición, modificadores, zonas por dedo y ayuda de códigos Alt.
-- **Guía de manos y dedos integrada sobre el teclado**: manos con contorno gris estilo TypingClub, dedo activo en azul y halo suave. Cada dedo descansa en `A S D F / J K L ;`, se desplaza hasta la tecla objetivo y sigue también la pulsación física (incluidos errores). Teclado neutro para destacar el objetivo, instrucción textual, paletas seguras para daltonismo y modos siempre / solo al error / oculta.
+- **Guía de dedos «finger-first»**: riel de dedos sobre el teclado, teclas coloreadas por dedo con marcas de fila base en `F` y `J`, y ficha de yema con estela desde la tecla base hasta la tecla objetivo que sigue la pulsación física (incluidos errores). Incluye instrucción textual, paletas seguras para daltonismo y **manos opcionales** en line-art (siempre / solo al error / ocultas por defecto, con botón para mostrarlas u ocultarlas durante la práctica).
 - **Motor de mecanografía puro** (`src/app/domain/`): transposiciones adyacentes posicionales sin timers, diacríticos, mayúsculas, espacios, sustituciones, políticas `strict` / `tolerant` / `free`, pausa/reanudación, snapshot y métricas WPM/CPM/precisión/consistencia.
 - **Captura de entrada** por `keydown` (identidad física) + `input`/composición: códigos Alt (texto del SO o buffer interno fallback), dead keys, IME, bloqueo de pegado, sin doble conteo.
 - **Práctica**: onboarding con calibración opcional, ruta guiada en inglés, drills de español con ñ/tildes/signos y Alt codes, texto técnico bilingüe con traducción bajo demanda (`F2`, panel lateral u oculta), práctica adaptativa con SRS simplificado, “practicar solo lo fallado”, test de 60 s, texto personalizado.
@@ -61,9 +61,9 @@ En `npm run preview` (o en cualquier HTTPS/localhost con el build de producción
 ### Pruebas
 
 ```bash
-npm run test:ci            # 99 tests unitarios (dominio + geometría de manos, Vitest)
+npm run test:ci            # 106 tests unitarios (dominio + geometría de manos + guía de dedos, Vitest)
 npm run validate:content   # valida los 3 JSON semilla con Zod + reglas de autoría
-npm run e2e                # 7 tests E2E Playwright (6 flujos + auditoría axe WCAG 2.2 AA)
+npm run e2e                # 9 tests E2E Playwright (8 flujos + auditoría axe WCAG 2.2 AA)
 npm run format:check       # comprobación Prettier
 ```
 

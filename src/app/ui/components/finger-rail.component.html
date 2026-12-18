@@ -1,0 +1,58 @@
+<div class="finger-rail-scroll" aria-hidden="true">
+  <div class="finger-rail">
+    <div class="finger-rail-hand">
+      @for (slot of rail().left; track slot.id) {
+        <div
+          class="finger-pill"
+          [class.is-active]="slot.active"
+          [class.is-pressed]="slot.pressed"
+          [attr.data-finger-id]="slot.id"
+          [attr.data-target-key]="slot.targetCode"
+          [attr.style]="'--finger-color: ' + slot.colorVar"
+        >
+          <span class="finger-pill-head">
+            <span class="finger-pill-dot"></span>
+            <span class="finger-pill-name">{{ slot.label }}</span>
+          </span>
+          <kbd class="finger-pill-key">{{ slot.active ? slot.targetLegend : slot.homeLegend }}</kbd>
+        </div>
+      }
+    </div>
+
+    <div
+      class="finger-pill finger-pill-center"
+      [class.is-active]="rail().center.active"
+      [class.is-pressed]="rail().center.pressed"
+      [attr.data-finger-id]="rail().center.id"
+      [attr.data-target-key]="rail().center.targetCode"
+      [attr.style]="'--finger-color: ' + rail().center.colorVar"
+    >
+      <span class="finger-pill-head">
+        <span class="finger-pill-dot"></span>
+        <span class="finger-pill-name">{{ rail().center.label }}</span>
+      </span>
+      <kbd class="finger-pill-key">{{
+        rail().center.active ? rail().center.targetLegend : rail().center.homeLegend
+      }}</kbd>
+    </div>
+
+    <div class="finger-rail-hand">
+      @for (slot of rail().right; track slot.id) {
+        <div
+          class="finger-pill"
+          [class.is-active]="slot.active"
+          [class.is-pressed]="slot.pressed"
+          [attr.data-finger-id]="slot.id"
+          [attr.data-target-key]="slot.targetCode"
+          [attr.style]="'--finger-color: ' + slot.colorVar"
+        >
+          <span class="finger-pill-head">
+            <span class="finger-pill-dot"></span>
+            <span class="finger-pill-name">{{ slot.label }}</span>
+          </span>
+          <kbd class="finger-pill-key">{{ slot.active ? slot.targetLegend : slot.homeLegend }}</kbd>
+        </div>
+      }
+    </div>
+  </div>
+</div>

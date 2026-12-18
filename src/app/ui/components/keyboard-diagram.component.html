@@ -8,6 +8,49 @@
   >
     <title>{{ i18n.t('practice.keyboardTitle') }}</title>
 
+    <defs>
+      <!-- Flattens palm + resting fingers into one line-art silhouette: a filled
+           hand with a thin outer contour and no seams at the knuckles. -->
+      <filter
+        id="dactilo-hand-silhouette"
+        filterUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="22"
+        height="8.6"
+        color-interpolation-filters="sRGB"
+      >
+        <feMorphology in="SourceAlpha" operator="dilate" radius="0.032" result="expanded" />
+        <feComposite in="expanded" in2="SourceAlpha" operator="out" result="ring" />
+        <feFlood flood-color="var(--hand-outline)" result="outlineColor" />
+        <feComposite in="outlineColor" in2="ring" operator="in" result="outline" />
+        <feFlood flood-color="var(--hand-fill)" result="fillColor" />
+        <feComposite in="fillColor" in2="SourceAlpha" operator="in" result="fill" />
+        <feMerge>
+          <feMergeNode in="fill" />
+          <feMergeNode in="outline" />
+        </feMerge>
+      </filter>
+      <radialGradient id="dactilo-hand-halo">
+        <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.24" />
+        <stop offset="48%" stop-color="var(--primary)" stop-opacity="0.1" />
+        <stop offset="100%" stop-color="var(--primary)" stop-opacity="0" />
+      </radialGradient>
+      <!-- Cuts the resting version of any active finger from the hand silhouette. -->
+      <mask id="dactilo-hand-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="22" height="8.6">
+        <rect x="0" y="0" width="22" height="8.6" fill="white" />
+        @for (finger of activeHandPoses(); track finger.id) {
+          <path
+            [attr.d]="finger.restShapePath"
+            fill="black"
+            stroke="black"
+            stroke-width="0.055"
+            stroke-linejoin="round"
+          />
+        }
+      </mask>
+    </defs>
+
     <!-- Key surfaces stay below the hands so the fingertips appear on the keys. -->
     <g class="kb-key-surfaces">
       @for (key of keys(); track key.code) {
@@ -43,48 +86,98 @@
 
     @if (showHands()) {
       <g class="kb-hands" aria-hidden="true">
-        @for (finger of handPoses(); track finger.id) {
+        @for (finger of activeHandPoses(); track finger.id) {
+          <g class="kb-hand-fingertip" [style.transform]="finger.tipTransform">
+            <circle
+              class="kb-hand-target-halo"
+              [attr.r]="finger.tipRadius + 0.9"
+              fill="url(#dactilo-hand-halo)"
+            />
+          </g>
+        }
+
+        <g class="kb-hand-resting" mask="url(#dactilo-hand-cutout)">
+          <g class="kb-hand-silhouette" filter="url(#dactilo-hand-silhouette)">
+            @for (palm of palmPoses(); track palm.hand) {
+              <path
+                class="kb-hand-palm"
+                [class.is-active]="palm.active"
+                [attr.data-hand]="palm.hand"
+                [attr.d]="palm.path"
+              />
+            }
+            @for (finger of restingHandPoses(); track finger.id) {
+              <g
+                class="kb-hand-finger"
+                [attr.data-finger]="finger.id"
+                [attr.data-target-key]="finger.targetCode"
+              >
+                <title>{{ fingerTitle(finger) }}</title>
+                <path class="kb-hand-finger-shape" [attr.d]="finger.shapePath" />
+              </g>
+            }
+          </g>
+          @for (finger of restingHandPoses(); track finger.id) {
+            <ellipse
+              class="kb-hand-nail"
+              [attr.cx]="finger.nailX"
+              [attr.cy]="finger.nailY"
+              [attr.rx]="finger.nailRx"
+              [attr.ry]="finger.nailRy"
+              [attr.transform]="finger.nailTransform"
+            />
+          }
+        </g>
+
+        @for (finger of activeHandPoses(); track finger.id) {
           <g
-            class="kb-hand-finger"
-            [class.is-active]="finger.active"
+            class="kb-hand-finger is-active"
             [class.is-pressed]="finger.pressed"
             [attr.data-finger]="finger.id"
             [attr.data-target-key]="finger.targetCode"
           >
             <title>{{ fingerTitle(finger) }}</title>
-            @if (finger.active) {
-              <g class="kb-hand-fingertip" [style.transform]="finger.tipTransform">
-                <circle
-                  class="kb-hand-target-halo"
-                  [attr.r]="finger.tipRadius + 0.42"
-                  [attr.fill]="finger.colorVar"
-                />
-              </g>
-            }
-            <!-- Two strokes form a hollow, outlined finger instead of a solid line. -->
-            <path
-              class="kb-hand-finger-outline"
-              [attr.d]="finger.path"
-              [attr.stroke]="finger.colorVar"
-              [attr.stroke-width]="finger.width + 0.045"
-            />
-            <path
-              class="kb-hand-finger-fill"
-              [attr.d]="finger.path"
-              [attr.stroke]="finger.fillVar"
-              [attr.stroke-width]="finger.width"
+            <path class="kb-hand-finger-fill" [attr.d]="finger.shapePath" />
+            <path class="kb-hand-finger-outline" [attr.d]="finger.outlinePath" />
+            <ellipse
+              class="kb-hand-nail"
+              [attr.cx]="finger.nailX"
+              [attr.cy]="finger.nailY"
+              [attr.rx]="finger.nailRx"
+              [attr.ry]="finger.nailRy"
+              [attr.transform]="finger.nailTransform"
             />
           </g>
         }
+      </g>
+    }
 
-        <!-- Palm fill covers the finger roots so they emerge naturally from the hand. -->
-        @for (palm of palmPoses(); track palm.hand) {
-          <path
-            class="kb-hand-palm"
-            [class.is-active]="palm.active"
-            [attr.data-hand]="palm.hand"
-            [attr.d]="palm.path"
-          />
+    @if (fingerTokens().length > 0) {
+      <g class="kb-finger-guide" aria-hidden="true">
+        @for (token of fingerTokens(); track token.id) {
+          <g
+            class="kb-finger-token-group"
+            [attr.data-finger]="token.id"
+            [attr.data-target-key]="token.targetCode"
+            [attr.style]="'--finger-color: ' + token.colorVar"
+          >
+            @if (token.trailPath) {
+              <path class="kb-finger-trail" [attr.d]="token.trailPath"></path>
+              <circle
+                class="kb-finger-home-origin"
+                [attr.cx]="token.homeX"
+                [attr.cy]="token.homeY"
+                r="0.085"
+              ></circle>
+            }
+            <g class="kb-finger-token-position" [style.transform]="token.tokenTransform">
+              <g class="kb-finger-token" [class.is-pressed]="token.pressed">
+                <circle class="kb-finger-token-pulse" r="0.4"></circle>
+                <circle class="kb-finger-token-ring" r="0.29"></circle>
+                <circle class="kb-finger-token-core" r="0.12"></circle>
+              </g>
+            </g>
+          </g>
         }
       </g>
     }
@@ -93,6 +186,16 @@
     <g class="kb-key-labels" aria-hidden="true">
       @for (key of keys(); track key.code) {
         <g [attr.transform]="'translate(' + key.x + ' ' + key.y + ')'">
+          @if (key.isHomeKey) {
+            <rect
+              class="kb-home-bump"
+              [attr.x]="key.w / 2 - 0.13"
+              [attr.y]="key.h - 0.17"
+              width="0.26"
+              height="0.05"
+              rx="0.025"
+            ></rect>
+          }
           @if (key.code === 'Space') {
             <line
               class="kb-key-legend"

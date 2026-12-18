@@ -9,7 +9,7 @@ export const DEFAULT_SETTINGS: Settings = {
   palette: 'default',
   fontSizeScale: 1,
   fontFamily: 'mono',
-  handsMode: 'always',
+  handsMode: 'hidden',
   sound: {
     muted: false,
     volume: 0.55,

@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   computed,
+  effect,
   inject,
   signal,
   viewChild,
@@ -19,12 +20,13 @@ import { SessionStore } from '../../../application/services/session.store';
 import { SettingsService } from '../../../application/services/settings.service';
 import { TextTrackComponent } from '../../components/text-track.component';
 import { KeyboardDiagramComponent } from '../../components/keyboard-diagram.component';
+import { FingerRailComponent } from '../../components/finger-rail.component';
 import { type UiKey } from '../../../infrastructure/i18n/dictionaries';
 
 @Component({
   selector: 'app-practice',
   standalone: true,
-  imports: [RouterLink, TextTrackComponent, KeyboardDiagramComponent],
+  imports: [RouterLink, TextTrackComponent, KeyboardDiagramComponent, FingerRailComponent],
   templateUrl: './practice.component.html',
   styleUrl: './practice.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -197,6 +199,19 @@ export class PracticeComponent {
       this.session.init(initial);
       this.ready.set(true);
     }
+    // The practice input is destroyed while the results screen is visible and a
+    // fresh one is rendered when retrying, practicing failed items or moving to
+    // the next paragraph/lesson. Re-attach the router whenever that input
+    // element changes so keyboard input keeps working after any result action.
+    effect(() => {
+      const input = this.inputRef()?.nativeElement;
+      if (input) {
+        this.session.attachInput(input);
+        setTimeout(() => this.focusInput(), 0);
+      } else {
+        this.session.detachInput();
+      }
+    });
     document.addEventListener('keydown', this.handleDocumentKeydown);
     window.addEventListener('blur', this.handleWindowBlur);
     document.addEventListener('visibilitychange', this.handleVisibilityChange);
@@ -214,23 +229,9 @@ export class PracticeComponent {
     });
   }
 
-  ngAfterViewInit(): void {
-    const config = this.setup.config();
-    const input = this.inputRef()?.nativeElement;
-    if (!config || !input) return;
-    this.session.attachInput(input);
-    if (!this.session.config()) {
-      this.activateConfig(config);
-    } else {
-      this.ready.set(true);
-      setTimeout(() => this.focusInput(), 0);
-    }
-  }
-
   private activateConfig(config: PracticeConfig): void {
     this.session.init(config);
     this.ready.set(true);
-    setTimeout(() => this.focusInput(), 0);
   }
 
   focusInput(): void {
@@ -246,6 +247,12 @@ export class PracticeComponent {
 
   onSurfaceClick(): void {
     this.focusInput();
+  }
+
+  toggleHands(): void {
+    const nextMode = this.showHands() ? 'hidden' : 'always';
+    void this.settings.update({ handsMode: nextMode });
+    setTimeout(() => this.focusInput(), 0);
   }
 
   toggleTranslation(): void {

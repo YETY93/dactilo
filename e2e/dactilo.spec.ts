@@ -52,20 +52,64 @@ test('lección guiada guarda progreso y desbloquea la siguiente', async ({ page 
   await expect(second.getByRole('button', { name: 'Practicar' })).toBeVisible();
 });
 
-test('las manos se alinean con las teclas y siguen el dedo objetivo', async ({ page }) => {
+test('practicar solo lo fallado vuelve a capturar el teclado', async ({ page }) => {
   await completeOnboarding(page);
   await page.locator('.quick-card.primary-card').click();
   await expect(page).toHaveURL(/#\/practicar/);
-  await expect(page.locator('.kb-hand-finger')).toHaveCount(10);
+  await expect(page.locator('h1')).toHaveText('Fila base: ASDF JKL;');
+  const target = await page.locator('.typing-text').innerText();
 
-  // The first lesson starts with "a": the left pinky must be over KeyA.
-  const leftPinky = page.locator('.kb-hand-finger[data-finger="pinky-left"]');
-  const leftRing = page.locator('.kb-hand-finger[data-finger="ring-left"]');
-  await expect(leftPinky).toHaveAttribute('data-target-key', 'KeyA');
-  await expect(leftRing).toHaveAttribute('data-target-key', 'KeyS');
+  // One wrong key makes the session record a failed word.
+  await page.keyboard.press('z');
+  await page.keyboard.type(target, { delay: 8 });
+  await expect(page.locator('h1').first()).toHaveText('Sesión completada');
+
+  const failedButton = page.getByRole('button', { name: 'Practicar solo lo fallado' });
+  await expect(failedButton).toBeVisible();
+  await failedButton.click();
+  await expect(page.locator('h1').first()).toHaveText('Practicar solo lo fallado');
+  await expect(page.locator('.typing-input')).toBeFocused();
+
+  // The fresh practice input must be wired to the input router again.
+  const retryTarget = await page.locator('.typing-text').innerText();
+  const firstChar = Array.from(retryTarget.trim())[0]!;
+  await page.keyboard.type(firstChar);
+  await expect(page.locator('.typing-text .ch-correct')).toHaveCount(1);
+  await expect(page.locator('.live-metric').filter({ hasText: 'Errores' })).toContainText('0');
+});
+
+test('el riel de dedos guía sin manos y las manos son opcionales', async ({ page }) => {
+  await completeOnboarding(page);
+  await page.locator('.quick-card.primary-card').click();
+  await expect(page).toHaveURL(/#\/practicar/);
+
+  // Default (no hands): the finger rail and fingertip token show left pinky on "a".
+  await expect(page.locator('.kb-hand-finger')).toHaveCount(0);
+  const railPinky = page.locator('.finger-pill[data-finger-id="pinky-left"]');
+  const railRing = page.locator('.finger-pill[data-finger-id="ring-left"]');
+  await expect(railPinky).toHaveAttribute('data-target-key', 'KeyA');
+  await expect(railPinky).toHaveClass(/is-active/);
+  await expect(railRing).toHaveAttribute('data-target-key', 'KeyS');
+  const tokenPinky = page.locator('.kb-finger-token-group[data-finger="pinky-left"]');
+  await expect(tokenPinky).toHaveAttribute('data-target-key', 'KeyA');
 
   await page.keyboard.press('a');
   await expect(page.locator('.next-key-chip kbd')).toHaveText('s');
+  await expect(railRing).toHaveClass(/is-active/);
+  await expect(railRing).toHaveAttribute('data-target-key', 'KeyS');
+  await expect(page.locator('.kb-finger-token-group[data-finger="ring-left"]')).toHaveAttribute(
+    'data-target-key',
+    'KeyS',
+  );
+
+  // Hands are an optional overlay; show them from the practice guide.
+  await page.getByRole('button', { name: 'Mostrar manos' }).click();
+  await expect(page.locator('.typing-input')).toBeFocused();
+  await expect(page.locator('.kb-hand-finger')).toHaveCount(10);
+  await expect(page.locator('.kb-finger-token-group')).toHaveCount(0);
+  const leftPinky = page.locator('.kb-hand-finger[data-finger="pinky-left"]');
+  const leftRing = page.locator('.kb-hand-finger[data-finger="ring-left"]');
+  await expect(leftPinky).toHaveAttribute('data-target-key', 'KeyA');
   await expect(leftRing).toHaveAttribute('data-target-key', 'KeyS');
   await expect(leftRing).toHaveClass(/is-active/);
 
@@ -74,6 +118,37 @@ test('las manos se alinean con las teclas y siguen el dedo objetivo', async ({ p
   await expect(leftPinky).toHaveAttribute('data-target-key', 'KeyZ');
   await expect(leftPinky).toHaveClass(/is-pressed/);
   await page.keyboard.up('z');
+
+  await page.getByRole('button', { name: 'Ocultar manos' }).click();
+  await expect(page.locator('.kb-hand-finger')).toHaveCount(0);
+
+  // Hiding persists after a reload and can be changed from Settings.
+  await page.goto('/#/inicio');
+  await page.locator('.quick-card.primary-card').click();
+  await expect(page.locator('.kb-hand-finger')).toHaveCount(0);
+  await page.goto('/#/ajustes');
+  await expect(page.locator('#set-hands')).toHaveValue('hidden');
+  await page.locator('#set-hands').selectOption('always');
+  await page.goto('/#/inicio');
+  await page.locator('.quick-card.primary-card').click();
+  await expect(page.locator('.kb-hand-finger')).toHaveCount(10);
+});
+
+test('onboarding: la preferencia de manos se aplica y persiste', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForURL(/#\/onboarding/);
+  await page.getByRole('button', { name: 'Configurar' }).click();
+  await page.getByRole('button', { name: 'Siguiente' }).click();
+  await expect(page.getByRole('button', { name: 'Ocultas (recomendado)' })).toHaveClass(/active/);
+  await page.getByRole('button', { name: 'Siempre', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Siempre', exact: true })).toHaveClass(/active/);
+  await page.getByRole('button', { name: 'Ocultas (recomendado)' }).click();
+  await expect(page.getByRole('button', { name: 'Ocultas (recomendado)' })).toHaveClass(/active/);
+  await page.getByRole('button', { name: 'Siguiente' }).click();
+  await page.getByRole('button', { name: 'Saltar y empezar' }).click();
+  await expect(page).toHaveURL(/#\/inicio/);
+  await page.locator('.quick-card.primary-card').click();
+  await expect(page.locator('.kb-hand-finger')).toHaveCount(0);
 });
 
 test('texto técnico con traducción bajo demanda, baseline y progreso', async ({ page }) => {

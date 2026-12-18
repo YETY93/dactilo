@@ -9,8 +9,9 @@
   fill: var(--key-next-bg);
 }
 .kb-key.is-finger .kb-key-rect {
-  stroke: color-mix(in srgb, var(--finger-color) 55%, var(--key-border));
+  stroke: color-mix(in srgb, var(--finger-color) 52%, var(--key-border));
   stroke-width: 0.045;
+  fill: color-mix(in srgb, var(--finger-color) 6%, var(--key-bg));
 }
 .kb-key.is-next .kb-key-rect,
 .kb-key.is-pressed .kb-key-rect,
@@ -19,8 +20,8 @@
   stroke-width: 0.09;
 }
 .kb-key.is-next .kb-key-rect {
-  stroke: var(--key-next-border);
-  fill: var(--key-next-bg);
+  stroke: var(--finger-color, var(--key-next-border));
+  fill: color-mix(in srgb, var(--finger-color, var(--primary)) 18%, var(--key-bg));
 }
 .kb-key.is-pressed .kb-key-rect {
   stroke: var(--success);
@@ -40,60 +41,110 @@
   fill: var(--key-next-bg);
 }
 
-/* Outlined hands share the keyboard viewBox and stay aligned to real keys. */
+/* First-person line-art hands: one flattened silhouette for the resting hand
+   plus a separately drawn active finger in the accent colour. */
 .kb-hands {
   pointer-events: none;
 }
-.kb-hand-palm {
-  fill: var(--hand-fill);
-  stroke: var(--hand-outline);
-  stroke-width: 0.045;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.82;
-  transition:
-    opacity 160ms ease,
-    stroke 160ms ease;
+.kb-hand-palm,
+.kb-hand-finger-shape {
+  fill: #000;
+  stroke: none;
 }
-.kb-hand-palm.is-active {
-  stroke: var(--hand-outline);
-  opacity: 0.94;
+.kb-hand-nail {
+  fill: var(--hand-nail);
+  opacity: 0.72;
 }
-.kb-hand-finger-outline,
 .kb-hand-finger-fill {
+  fill: var(--hand-fill);
+  stroke: none;
+}
+.kb-hand-finger-outline {
   fill: none;
+  stroke: var(--primary);
+  stroke-width: 0.062;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition:
     d 180ms ease,
-    stroke 140ms ease,
     stroke-width 140ms ease;
 }
-.kb-hand-finger-outline {
-  opacity: 0.88;
-}
-.kb-hand-finger-fill {
-  opacity: 0.92;
-}
-.kb-hand-finger.is-active .kb-hand-finger-outline,
-.kb-hand-finger.is-active .kb-hand-finger-fill,
-.kb-hand-finger.is-pressed .kb-hand-finger-outline,
-.kb-hand-finger.is-pressed .kb-hand-finger-fill {
-  opacity: 1;
+.kb-hand-finger.is-pressed .kb-hand-finger-outline {
+  stroke-width: 0.082;
 }
 .kb-hand-fingertip {
-  opacity: 0.88;
-  transition:
-    transform 180ms ease,
-    opacity 140ms ease;
-}
-.kb-hand-finger.is-active .kb-hand-fingertip,
-.kb-hand-finger.is-pressed .kb-hand-fingertip {
-  opacity: 1;
+  transition: transform 200ms ease;
 }
 .kb-hand-target-halo {
-  opacity: 0.12;
+  opacity: 1;
+  transition: r 160ms ease;
 }
+.kb-finger-guide {
+  pointer-events: none;
+}
+.kb-finger-trail {
+  fill: none;
+  stroke: var(--finger-color);
+  stroke-width: 0.07;
+  stroke-linecap: round;
+  stroke-dasharray: 0.07 0.18;
+  opacity: 0.58;
+  animation: kb-finger-flow 1.15s linear infinite;
+}
+.kb-finger-home-origin {
+  fill: var(--finger-color);
+  opacity: 0.32;
+}
+.kb-finger-token-position {
+  transition: transform 190ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.kb-finger-token {
+  transition: transform 100ms ease;
+  transform-origin: 0 0;
+}
+.kb-finger-token.is-pressed {
+  transform: scale(0.82);
+}
+.kb-finger-token-pulse {
+  fill: var(--finger-color);
+  opacity: 0.16;
+  transform-origin: 0 0;
+  animation: kb-finger-pulse 1.7s ease-out infinite;
+}
+.kb-finger-token-ring {
+  fill: var(--finger-color);
+  fill-opacity: 0.14;
+  stroke: var(--finger-color);
+  stroke-width: 0.055;
+}
+.kb-finger-token-core {
+  fill: var(--finger-color);
+  stroke: var(--key-bg);
+  stroke-width: 0.045;
+}
+.kb-home-bump {
+  fill: var(--key-text);
+  opacity: 0.36;
+}
+
+@keyframes kb-finger-flow {
+  to {
+    stroke-dashoffset: -0.25;
+  }
+}
+
+@keyframes kb-finger-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.26;
+  }
+  70%,
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
 .kb-key-labels {
   pointer-events: none;
 }
@@ -105,7 +156,26 @@
   )
   .kb-key-rect {
   stroke: var(--key-border);
+  fill: var(--key-bg);
+}
+.kb-svg.has-hands .kb-key.is-next .kb-key-rect {
+  stroke: var(--key-next-border);
+  fill: var(--key-next-bg);
 }
 .kb-svg.has-hands .kb-key-finger {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-hand-finger-outline,
+  .kb-hand-fingertip,
+  .kb-hand-target-halo,
+  .kb-finger-token,
+  .kb-finger-token-position {
+    transition: none;
+  }
+  .kb-finger-trail,
+  .kb-finger-token-pulse {
+    animation: none;
+  }
 }

@@ -113,10 +113,12 @@ export const es = {
   'onboarding.soundDesc':
     'Clicks sintetizados para cada pulsación y avisos de error o transposición.',
   'onboarding.soundPreview': 'Probar sonido',
-  'onboarding.handsLabel': 'Guía de manos',
-  'onboarding.handsAlways': 'Siempre visibles',
-  'onboarding.handsError': 'Solo al equivocarse',
-  'onboarding.handsHidden': 'Oculta',
+  'onboarding.handsLabel': 'Manos sobre el teclado (opcional)',
+  'onboarding.handsHint':
+    'El riel de dedos y las teclas coloreadas funcionan siempre; las manos son un apoyo visual opcional.',
+  'onboarding.handsAlways': 'Siempre',
+  'onboarding.handsError': 'Solo al error',
+  'onboarding.handsHidden': 'Ocultas (recomendado)',
   'onboarding.themeLabel': 'Tema',
   'onboarding.calibrationTitle': '¿Calibramos tu punto de partida?',
   'onboarding.calibrationText':
@@ -258,6 +260,16 @@ export const es = {
   'practice.pausedHint': 'El tiempo activo está detenido. Tu progreso en este texto se conserva.',
   'practice.fingerHint': 'Escribe la tecla {key} con tu dedo {finger}',
   'practice.fingerHintNoKey': 'Escribe la tecla {key}',
+  'practice.fingerRailLabel': 'Riel de dedos',
+  'practice.handsShow': 'Mostrar manos',
+  'practice.handsHide': 'Ocultar manos',
+  'practice.handsToggleHint':
+    'La guía de manos es opcional: el riel y las teclas ya indican el dedo.',
+  'finger.pinky': 'Meñique',
+  'finger.ring': 'Anular',
+  'finger.middle': 'Medio',
+  'finger.index': 'Índice',
+  'finger.thumb': 'Pulgar',
   'practice.altCodeHint':
     'Para escribir {char} mantén Alt y pulsa {digits} en el numpad (Alt+{code})',
   'practice.altCodeHintShort': 'Alt+{code} = {char}',
@@ -390,7 +402,9 @@ export const es = {
   'settings.reduceMotion': 'Reducir animaciones',
   'settings.reduceMotionDesc': 'Desactiva transiciones y pulsos no esenciales.',
   'settings.practiceSection': 'Práctica',
-  'settings.handsMode': 'Guía de manos',
+  'settings.handsMode': 'Manos sobre el teclado',
+  'settings.handsModeHint':
+    'Opcionales. El riel de dedos, las teclas coloreadas y la ficha de yema funcionan siempre.',
   'settings.showFingerHints': 'Mostrar instrucción de dedo',
   'settings.announceFingerHints': 'Anunciar dedo con lector de pantalla',
   'settings.announceFingerHintsDesc':
@@ -610,10 +624,12 @@ export const en: Record<UiKey, string> = {
   'onboarding.soundLabel': 'Key sounds',
   'onboarding.soundDesc': 'Synthesized clicks for every key and cues for errors or transpositions.',
   'onboarding.soundPreview': 'Preview sound',
-  'onboarding.handsLabel': 'Hand guide',
-  'onboarding.handsAlways': 'Always visible',
+  'onboarding.handsLabel': 'Hands over the keyboard (optional)',
+  'onboarding.handsHint':
+    'The finger rail and colour-coded keys always work; hands are optional visual support.',
+  'onboarding.handsAlways': 'Always',
   'onboarding.handsError': 'Only on errors',
-  'onboarding.handsHidden': 'Hidden',
+  'onboarding.handsHidden': 'Hidden (recommended)',
   'onboarding.themeLabel': 'Theme',
   'onboarding.calibrationTitle': 'Shall we calibrate your starting point?',
   'onboarding.calibrationText':
@@ -753,6 +769,16 @@ export const en: Record<UiKey, string> = {
   'practice.pausedHint': 'Active time is stopped. Your progress on this text is preserved.',
   'practice.fingerHint': 'Type key {key} with your {finger} finger',
   'practice.fingerHintNoKey': 'Type key {key}',
+  'practice.fingerRailLabel': 'Finger rail',
+  'practice.handsShow': 'Show hands',
+  'practice.handsHide': 'Hide hands',
+  'practice.handsToggleHint':
+    'The hand guide is optional: the rail and keys already show the right finger.',
+  'finger.pinky': 'Pinky',
+  'finger.ring': 'Ring',
+  'finger.middle': 'Middle',
+  'finger.index': 'Index',
+  'finger.thumb': 'Thumb',
   'practice.altCodeHint': 'To type {char} hold Alt and press {digits} on the numpad (Alt+{code})',
   'practice.altCodeHintShort': 'Alt+{code} = {char}',
   'practice.timeLeft': 'Time left',
@@ -882,7 +908,9 @@ export const en: Record<UiKey, string> = {
   'settings.reduceMotion': 'Reduce motion',
   'settings.reduceMotionDesc': 'Disables non-essential transitions and pulses.',
   'settings.practiceSection': 'Practice',
-  'settings.handsMode': 'Hand guide',
+  'settings.handsMode': 'Hands over the keyboard',
+  'settings.handsModeHint':
+    'Optional. The finger rail, colour-coded keys and fingertip token always work.',
   'settings.showFingerHints': 'Show finger instruction',
   'settings.announceFingerHints': 'Announce finger with screen reader',
   'settings.announceFingerHintsDesc':

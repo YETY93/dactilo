@@ -1,0 +1,126 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.finger-rail-scroll {
+  overflow-x: auto;
+  padding: 0.2rem 0.15rem 0.35rem;
+  margin: -0.2rem -0.15rem -0.35rem;
+}
+
+.finger-rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(72px, auto) minmax(0, 1fr);
+  gap: 0.45rem;
+  align-items: stretch;
+  min-width: 620px;
+}
+
+.finger-rail-hand {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.finger-pill {
+  --finger-color: var(--border);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24rem;
+  min-width: 0;
+  min-height: 3.3rem;
+  padding: 0.4rem 0.35rem 0.42rem;
+  border: 1px solid color-mix(in srgb, var(--border) 86%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-2) 65%, var(--surface));
+  color: var(--text-muted);
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease;
+}
+
+.finger-pill-center {
+  min-width: 86px;
+}
+
+.finger-pill-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.finger-pill-dot {
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--finger-color);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--finger-color) 18%, transparent);
+  opacity: 0.78;
+}
+
+.finger-pill-name {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 0.67rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.finger-pill-key {
+  display: inline-block;
+  min-width: 1.55rem;
+  padding: 0.17rem 0.42rem;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 70%, transparent);
+  border-radius: 6px;
+  background: var(--key-bg);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.finger-pill.is-active {
+  border-color: color-mix(in srgb, var(--finger-color) 62%, var(--border));
+  background: color-mix(in srgb, var(--finger-color) 13%, var(--surface));
+  color: var(--text);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--finger-color) 16%, transparent),
+    0 10px 20px -14px color-mix(in srgb, var(--finger-color) 70%, transparent);
+  transform: translateY(-2px);
+}
+
+.finger-pill.is-active .finger-pill-dot {
+  opacity: 1;
+}
+
+.finger-pill.is-active .finger-pill-key {
+  border-color: var(--finger-color);
+  background: var(--key-bg);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.finger-pill.is-pressed {
+  transform: translateY(1px) scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finger-pill {
+    transition: none;
+  }
+}
